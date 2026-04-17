@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atuls Python Wallah Enrollment | Secure Your Seat</title>
+    <meta
+      name="description"
+      content="Complete your Atuls Python Wallah enrollment form and continue to the static QR payment page with the right course amount."
+    />
+    <link rel="preconnect" href="https://static.pw.live" />
+    <link rel="stylesheet" href="https://static.pw.live/fonts/reddit/font.css" />
+    <link rel="stylesheet" href="assets/css/enroll.css" />
+    <script defer src="assets/js/enroll.js"></script>
+  </head>
+  <body>
+    <div class="enroll-shell">
+      <header class="enroll-header">
+        <div class="container header-inner">
+          <a class="brand" href="index.html" aria-label="Atuls Python Wallah home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/images/python-wallah-logo.png" alt="" />
+            </span>
+            <span class="brand-copy">
+              <strong>Atuls Python Wallah</strong>
+              <span>Course Enrollment Desk</span>
+            </span>
+          </a>
+
+          <div class="header-actions">
+            <a class="ghost-btn" href="index.html">Back to Home</a>
+            <a class="ghost-btn" href="dashboard.html">Dashboard</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="enroll-main">
+        <section class="container intro-panel">
+          <div class="intro-copy">
+            <span class="eyebrow">Enrollment Form</span>
+            <h1>Reserve your seat with a cleaner, real-feeling checkout step.</h1>
+            <p>
+              Choose your Python course, confirm your details, and continue to a payment page
+              with a course-specific QR. This version now runs fully in the browser with a
+              static checkout flow and no backend setup.
+            </p>
+
+            <div class="intro-pills">
+              <span id="checkout-mode-pill">Static checkout mode</span>
+              <span id="course-pill">Recorded Python Full Course</span>
+            </div>
+          </div>
+
+          <aside class="intro-aside">
+            <strong>What happens next</strong>
+            <ul>
+              <li>Your request details are prepared instantly in the browser.</li>
+              <li>You are taken to a real-looking payment page with the matching QR amount.</li>
+              <li>After payment, you can check status, retry, or continue from the dashboard.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="container enroll-grid">
+          <div class="form-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow eyebrow-dark">Your Details</span>
+                <h2>Complete the course form</h2>
+              </div>
+            </div>
+
+            <form class="enroll-form" id="enroll-form">
+              <div class="form-grid">
+                <label>
+                  Select Course
+                  <select name="course_name" id="course-name" required>
+                    <option value="Recorded Python Full Course">Recorded Python Full Course</option>
+                    <option value="Live Python Full Course">Live Python Full Course</option>
+                  </select>
+                </label>
+
+                <label>
+                  Full Name
+                  <input type="text" name="full_name" id="full-name" placeholder="Enter your full name" required />
+                </label>
+
+                <label>
+                  Email Address
+                  <input type="email" name="email" id="email" placeholder="you@example.com" required />
+                </label>
+
+                <label>
+                  Mobile Number
+                  <input type="tel" name="phone" id="phone" placeholder="Enter your mobile number" required />
+                </label>
+
+                <label>
+                  City
+                  <input type="text" name="city" id="city" placeholder="Enter your city" required />
+                </label>
+
+                <label>
+                  Highest Qualification
+                  <input
+                    type="text"
+                    name="qualification"
+                    id="qualification"
+                    placeholder="12th, BCA, B.Tech, Working Professional"
+                    required
+                  />
+                </label>
+
+                <label>
+                  Preferred Schedule
+                  <select name="preferred_schedule" id="preferred-schedule" required>
+                    <option value="">Choose a schedule</option>
+                    <option value="Weekday evenings">Weekday evenings</option>
+                    <option value="Weekend only">Weekend only</option>
+                    <option value="Flexible self-paced">Flexible self-paced</option>
+                    <option value="Need counselor callback">Need counselor callback</option>
+                  </select>
+                </label>
+
+              </div>
+
+              <label class="wide-field">
+                Learning Goal
+                <textarea
+                  name="learning_goal"
+                  id="learning-goal"
+                  rows="5"
+                  placeholder="Tell us what you want to achieve with Python, projects, placements, freelancing, or revision."
+                  required
+                ></textarea>
+              </label>
+
+              <div class="form-actions">
+                <button class="solid-btn" type="submit">Proceed to Secure Payment</button>
+                <a class="ghost-btn" href="index.html#python-courses">Back to Courses</a>
+              </div>
+            </form>
+          </div>
+
+          <aside class="summary-panel">
+            <div class="summary-card">
+              <span class="eyebrow eyebrow-dark">Order Summary</span>
+              <h2 id="summary-course-name">Recorded Python Full Course</h2>
+              <p id="summary-course-copy">
+                A structured self-paced Python journey with guided projects and revision support.
+              </p>
+
+              <div class="price-box">
+                <span id="summary-old-price">Rs. 35,000</span>
+                <strong id="summary-price">Rs. 15,000</strong>
+              </div>
+
+              <div class="summary-grid">
+                <div>
+                  <span>Delivery</span>
+                  <strong id="summary-delivery">Recorded Batch</strong>
+                </div>
+                <div>
+                  <span>Support</span>
+                  <strong id="summary-support">Assignment review</strong>
+                </div>
+                <div>
+                  <span>Access</span>
+                  <strong id="summary-access">Lifetime access</strong>
+                </div>
+                <div>
+                  <span>Outcome</span>
+                  <strong id="summary-outcome">Project-ready Python</strong>
+                </div>
+              </div>
+
+              <ul class="summary-points" id="summary-points">
+                <li>Python basics to advanced logic and functions.</li>
+                <li>Projects, assignments, and revision support.</li>
+                <li>Cleaner learning flow with guided progression.</li>
+              </ul>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

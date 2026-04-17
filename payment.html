@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atuls Python Wallah Payment | Complete Your Order</title>
+    <meta
+      name="description"
+      content="Complete your Atuls Python Wallah payment with the matching course QR, order summary, payment status check, and retry flow."
+    />
+    <link rel="preconnect" href="https://static.pw.live" />
+    <link rel="stylesheet" href="https://static.pw.live/fonts/reddit/font.css" />
+    <link rel="stylesheet" href="assets/css/payment.css" />
+    <script defer src="assets/js/payment.js"></script>
+  </head>
+  <body>
+    <div class="payment-shell">
+      <header class="payment-header">
+        <div class="container header-inner">
+          <a class="brand" href="index.html" aria-label="Atuls Python Wallah home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/images/python-wallah-logo.png" alt="" />
+            </span>
+            <span class="brand-copy">
+              <strong>Atuls Python Wallah</strong>
+              <span>Secure QR Payment</span>
+            </span>
+          </a>
+
+          <div class="header-actions">
+            <a class="ghost-btn" href="enroll.html" id="back-to-enrollment">Back to Form</a>
+            <a class="ghost-btn" href="index.html">Home</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="payment-main">
+        <section class="container payment-hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Secure Checkout</span>
+            <h1>Scan the QR, complete the payment, then confirm it here.</h1>
+            <p>
+              Your order has already been created. Use the matching QR below for your selected
+              course amount, then click <strong>Check Payment</strong> to complete the flow.
+            </p>
+
+            <div class="hero-pills">
+              <span id="hero-course-pill">Recorded Python Full Course</span>
+              <span id="hero-request-pill">Request ID: --</span>
+              <span id="hero-amount-pill">Pay Rs. 15,000</span>
+            </div>
+          </div>
+
+          <aside class="hero-security">
+            <strong>Gateway Highlights</strong>
+            <ul>
+              <li>Course-specific QR for <strong>Rs. 15,000</strong> or <strong>Rs. 17,000</strong>.</li>
+              <li>One-click status check after you finish payment in your UPI app.</li>
+              <li>Retry is available before confirmation if you need to reopen the QR payment screen.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="container payment-grid">
+          <section class="gateway-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow eyebrow-dark">Payment Gateway</span>
+                <h2 id="gateway-title">Recorded Python Full Course Payment</h2>
+              </div>
+              <span class="status-chip is-pending" id="payment-status-chip">Awaiting payment</span>
+            </div>
+
+            <div class="gateway-layout">
+              <div class="gateway-screen">
+                <div class="gateway-screen-top">
+                  <div>
+                    <span class="screen-label">Amount to pay</span>
+                    <strong id="payment-amount">Rs. 15,000</strong>
+                  </div>
+                  <div class="app-pills" aria-label="Accepted UPI apps">
+                    <span>UPI</span>
+                    <span>GPay</span>
+                    <span>PhonePe</span>
+                    <span>Paytm</span>
+                  </div>
+                </div>
+
+                <figure class="qr-stage">
+                  <img
+                    id="payment-qr"
+                    src="assets/images/payment-15000.png"
+                    alt="QR code for course payment"
+                  />
+                </figure>
+
+                <div class="upi-copy">
+                  <div>
+                    <span class="screen-label">Merchant</span>
+                    <strong>Atuls Python Wallah</strong>
+                  </div>
+                  <div>
+                    <span class="screen-label">Reference</span>
+                    <strong id="payment-reference">APW-0001</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gateway-side">
+                <article class="status-card" id="status-card">
+                  <span class="status-label" id="status-label">Payment pending</span>
+                  <h3 id="status-title">Waiting for your QR payment</h3>
+                  <p id="status-copy">
+                    Complete the UPI payment with the QR on the left, then use the button below
+                    to verify the order.
+                  </p>
+                </article>
+
+                <article class="steps-card">
+                  <strong>How to pay</strong>
+                  <ol class="steps-list">
+                    <li>Open any UPI app and scan the QR.</li>
+                    <li>Pay the exact amount shown for this course.</li>
+                    <li>Return here and click <strong>Check Payment</strong>.</li>
+                  </ol>
+                </article>
+
+                <div class="action-row">
+                  <button class="solid-btn" type="button" id="check-payment-btn">
+                    Check Payment
+                  </button>
+                  <button class="ghost-btn" type="button" id="retry-payment-btn">
+                    Retry Payment
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="payment-success" id="payment-success" hidden>
+              <span class="success-icon" aria-hidden="true">✓</span>
+              <div class="success-copy">
+                <span class="success-kicker">Payment Successful</span>
+                <h3 id="success-title">Your payment has been confirmed successfully.</h3>
+                <p id="success-text">
+                  Your seat is reserved now. Continue to the dashboard to view your course
+                  preview, upcoming live batch details, and learning resources.
+                </p>
+              </div>
+              <div class="success-grid">
+                <div>
+                  <span>Transaction ID</span>
+                  <strong id="success-transaction-id">TXN-000000</strong>
+                </div>
+                <div>
+                  <span>Request ID</span>
+                  <strong id="success-request-id">--</strong>
+                </div>
+                <div>
+                  <span>Course</span>
+                  <strong id="success-course-name">Recorded Python Full Course</strong>
+                </div>
+                <div>
+                  <span>Amount</span>
+                  <strong id="success-amount">Rs. 15,000</strong>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="solid-btn" type="button" id="open-dashboard-btn">
+                  Open Dashboard
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="summary-panel">
+            <article class="summary-card">
+              <span class="eyebrow eyebrow-dark">Order Summary</span>
+              <h2 id="summary-course-name">Recorded Python Full Course</h2>
+              <p id="summary-course-copy">
+                A structured self-paced Python journey with guided projects and revision support.
+              </p>
+
+              <div class="summary-price">
+                <span id="summary-old-price">Rs. 35,000</span>
+                <strong id="summary-price">Rs. 15,000</strong>
+              </div>
+
+              <div class="summary-grid">
+                <div>
+                  <span>Request ID</span>
+                  <strong id="summary-request-id">--</strong>
+                </div>
+                <div>
+                  <span>Delivery</span>
+                  <strong id="summary-delivery">Recorded Batch</strong>
+                </div>
+                <div>
+                  <span>Support</span>
+                  <strong id="summary-support">Assignment review</strong>
+                </div>
+                <div>
+                  <span>Access</span>
+                  <strong id="summary-access">Lifetime access</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="summary-card learner-card">
+              <span class="eyebrow eyebrow-dark">Learner Details</span>
+              <div class="learner-grid">
+                <div>
+                  <span>Full Name</span>
+                  <strong id="summary-full-name">Python Learner</strong>
+                </div>
+                <div>
+                  <span>Email</span>
+                  <strong id="summary-email">student@atulspythonwallah.com</strong>
+                </div>
+                <div>
+                  <span>Phone</span>
+                  <strong id="summary-phone">Not shared</strong>
+                </div>
+                <div>
+                  <span>City</span>
+                  <strong id="summary-city">Not shared</strong>
+                </div>
+                <div>
+                  <span>Schedule</span>
+                  <strong id="summary-schedule">Flexible self-paced</strong>
+                </div>
+                <div>
+                  <span>Batch Start</span>
+                  <strong id="summary-start">Instant access after confirmation</strong>
+                </div>
+              </div>
+            </article>
+          </aside>
+        </section>
+      </main>
+
+      <div class="toast" id="payment-toast" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
