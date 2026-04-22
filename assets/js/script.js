@@ -1,48 +1,40 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const siteNavLinks = document.querySelectorAll(".site-nav a");
-const yearNode = document.getElementById("year");
-const enrollButtons = document.querySelectorAll(".enroll-btn");
-const testimonialCards = document.querySelectorAll(".testimonial-card");
-const dots = document.querySelectorAll(".dot");
-const prevButton = document.getElementById("testimonial-prev");
-const nextButton = document.getElementById("testimonial-next");
 const revealTargets = document.querySelectorAll(".reveal-on-scroll");
-
-let testimonialIndex = 0;
-
-if (yearNode) {
-  yearNode.textContent = new Date().getFullYear();
-}
+const enrollButtons = document.querySelectorAll(".enroll-btn");
+const currentYearNodes = document.querySelectorAll("[data-current-year]");
+const tiltTargets = document.querySelectorAll("[data-tilt-card]");
+const pageKey = document.body.dataset.page || "";
 
 function toggleNav(forceOpen) {
   if (!menuToggle || !siteNav) {
     return;
   }
 
-  const isOpen = typeof forceOpen === "boolean" ? forceOpen : !siteNav.classList.contains("is-open");
-  siteNav.classList.toggle("is-open", isOpen);
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  const shouldOpen =
+    typeof forceOpen === "boolean" ? forceOpen : !siteNav.classList.contains("is-open");
+
+  siteNav.classList.toggle("is-open", shouldOpen);
+  menuToggle.setAttribute("aria-expanded", String(shouldOpen));
+  document.body.classList.toggle("nav-open", shouldOpen);
 }
 
-function renderTestimonial(index) {
-  testimonialCards.forEach((card, cardIndex) => {
-    card.classList.toggle("is-active", cardIndex === index);
-  });
-
-  dots.forEach((dot, dotIndex) => {
-    dot.classList.toggle("is-active", dotIndex === index);
-  });
-}
-
-function stepTestimonial(direction) {
-  if (!testimonialCards.length) {
+function setActiveNavigation() {
+  if (!pageKey) {
     return;
   }
 
-  testimonialIndex =
-    (testimonialIndex + direction + testimonialCards.length) % testimonialCards.length;
-  renderTestimonial(testimonialIndex);
+  siteNavLinks.forEach((link) => {
+    const isActive = link.dataset.pageLink === pageKey;
+    link.classList.toggle("is-active", isActive);
+
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
 }
 
 function setupRevealAnimations() {
@@ -62,12 +54,49 @@ function setupRevealAnimations() {
       });
     },
     {
-      threshold: 0.15,
-      rootMargin: "0px 0px -40px 0px",
+      threshold: 0.16,
+      rootMargin: "0px 0px -48px 0px",
     }
   );
 
   revealTargets.forEach((target) => observer.observe(target));
+}
+
+function setupEnrollmentButtons() {
+  if (!enrollButtons.length) {
+    return;
+  }
+
+  enrollButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const courseName = button.dataset.course || "Recorded Python Full Course";
+      const url = new URL("enroll.html", window.location.href);
+      url.searchParams.set("course", courseName);
+      window.location.href = url.toString();
+    });
+  });
+}
+
+function setupTiltCards() {
+  if (!tiltTargets.length || !window.VanillaTilt) {
+    return;
+  }
+
+  window.VanillaTilt.init(tiltTargets, {
+    max: 7,
+    speed: 320,
+    scale: 1.01,
+    glare: true,
+    maxGlare: 0.14,
+    gyroscope: true,
+  });
+}
+
+function syncCurrentYear() {
+  const year = new Date().getFullYear();
+  currentYearNodes.forEach((node) => {
+    node.textContent = String(year);
+  });
 }
 
 menuToggle?.addEventListener("click", () => toggleNav());
@@ -76,21 +105,32 @@ siteNavLinks.forEach((link) => {
   link.addEventListener("click", () => toggleNav(false));
 });
 
-enrollButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const courseName = button.dataset.course || "Recorded Python Full Course";
-    const query = new URLSearchParams({
-      course: courseName,
-    });
-    window.location.href = `enroll.html?${query.toString()}`;
-  });
+document.addEventListener("click", (event) => {
+  if (!menuToggle || !siteNav || !siteNav.classList.contains("is-open")) {
+    return;
+  }
+
+  if (siteNav.contains(event.target) || menuToggle.contains(event.target)) {
+    return;
+  }
+
+  toggleNav(false);
 });
 
-prevButton?.addEventListener("click", () => stepTestimonial(-1));
-nextButton?.addEventListener("click", () => stepTestimonial(1));
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 920) {
+    toggleNav(false);
+  }
+});
 
-if (testimonialCards.length > 1) {
-  window.setInterval(() => stepTestimonial(1), 6000);
-}
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    toggleNav(false);
+  }
+});
 
+setActiveNavigation();
 setupRevealAnimations();
+setupEnrollmentButtons();
+setupTiltCards();
+syncCurrentYear();

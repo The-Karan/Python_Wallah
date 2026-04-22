@@ -1,81 +1,90 @@
-const CHECKOUT_KEY = "python_wallah_checkout";
-const FLASH_KEY = "python_wallah_flash";
+const PLATFORM = window.PYTHON_WALLAH_PLATFORM || {};
+const CHECKOUT_KEY = PLATFORM.CHECKOUT_KEY || "python_wallah_checkout";
+const FLASH_KEY = PLATFORM.FLASH_KEY || "python_wallah_flash";
+const COURSE_CATALOG = PLATFORM.COURSE_CATALOG || {};
 
-const COURSE_PAYMENT_MAP = {
-  "Recorded Python Full Course": {
-    copy: "A structured self-paced Python journey with guided projects and revision support.",
-    oldPrice: "Rs. 35,000",
-    price: "Rs. 15,000",
-    qrImage: "assets/images/payment-15000.png",
-    delivery: "Recorded Batch",
-    support: "Assignment review",
-    access: "Lifetime access",
-    start: "Instant access after confirmation",
-  },
-  "Live Python Full Course": {
-    copy: "A mentor-led Python cohort with live classes, direct help, and stronger accountability.",
-    oldPrice: "Rs. 40,000",
-    price: "Rs. 17,000",
-    qrImage: "assets/images/payment-17000.png",
-    delivery: "Live Batch",
-    support: "Live mentor support",
-    access: "Class recordings included",
-    start: "",
-  },
+const PAYMENT_TIMEOUT_MS = 15 * 60 * 1000;
+
+const elements = {
+  toast: document.getElementById("payment-toast"),
+  backToEnrollment: document.getElementById("back-to-enrollment"),
+  heroCoursePill: document.getElementById("hero-course-pill"),
+  heroRequestPill: document.getElementById("hero-request-pill"),
+  heroAmountPill: document.getElementById("hero-amount-pill"),
+  gatewayTitle: document.getElementById("gateway-title"),
+  paymentStatusChip: document.getElementById("payment-status-chip"),
+  paymentCourseCategory: document.getElementById("payment-course-category"),
+  paymentAmount: document.getElementById("payment-amount"),
+  paymentExpiryMinutes: document.getElementById("payment-expiry-minutes"),
+  paymentExpirySeconds: document.getElementById("payment-expiry-seconds"),
+  paymentTeacher: document.getElementById("payment-teacher"),
+  paymentDuration: document.getElementById("payment-duration"),
+  paymentLevel: document.getElementById("payment-level"),
+  paymentQr: document.getElementById("payment-qr"),
+  paymentReference: document.getElementById("payment-reference"),
+  paymentProgramName: document.getElementById("payment-program-name"),
+  statusCard: document.getElementById("status-card"),
+  statusLabel: document.getElementById("status-label"),
+  statusTitle: document.getElementById("status-title"),
+  statusCopy: document.getElementById("status-copy"),
+  checkPaymentButton: document.getElementById("check-payment-btn"),
+  retryPaymentButton: document.getElementById("retry-payment-btn"),
+  paymentSuccess: document.getElementById("payment-success"),
+  upiMethodChip: document.getElementById("upi-method-chip"),
+  successTitle: document.getElementById("success-title"),
+  successText: document.getElementById("success-text"),
+  successTransactionId: document.getElementById("success-transaction-id"),
+  successRequestId: document.getElementById("success-request-id"),
+  successCourseName: document.getElementById("success-course-name"),
+  successAmount: document.getElementById("success-amount"),
+  openDashboardButton: document.getElementById("open-dashboard-btn"),
+  summaryCourseName: document.getElementById("summary-course-name"),
+  summaryCourseCopy: document.getElementById("summary-course-copy"),
+  summaryOldPrice: document.getElementById("summary-old-price"),
+  summaryPrice: document.getElementById("summary-price"),
+  summaryRequestId: document.getElementById("summary-request-id"),
+  summaryCategory: document.getElementById("summary-category"),
+  summaryTeacher: document.getElementById("summary-teacher"),
+  summaryDelivery: document.getElementById("summary-delivery"),
+  summaryAccess: document.getElementById("summary-access"),
+  summaryDuration: document.getElementById("summary-duration"),
+  summaryFullName: document.getElementById("summary-full-name"),
+  summaryEmail: document.getElementById("summary-email"),
+  summaryPhone: document.getElementById("summary-phone"),
+  summaryCity: document.getElementById("summary-city"),
+  summarySchedule: document.getElementById("summary-schedule"),
+  summaryStart: document.getElementById("summary-start"),
+  supportRequestId: document.getElementById("support-request-id"),
 };
-
-const toast = document.getElementById("payment-toast");
-const backToEnrollment = document.getElementById("back-to-enrollment");
-const heroCoursePill = document.getElementById("hero-course-pill");
-const heroRequestPill = document.getElementById("hero-request-pill");
-const heroAmountPill = document.getElementById("hero-amount-pill");
-const gatewayTitle = document.getElementById("gateway-title");
-const paymentStatusChip = document.getElementById("payment-status-chip");
-const paymentAmount = document.getElementById("payment-amount");
-const paymentQr = document.getElementById("payment-qr");
-const paymentReference = document.getElementById("payment-reference");
-const statusLabel = document.getElementById("status-label");
-const statusTitle = document.getElementById("status-title");
-const statusCopy = document.getElementById("status-copy");
-const checkPaymentButton = document.getElementById("check-payment-btn");
-const retryPaymentButton = document.getElementById("retry-payment-btn");
-const paymentSuccess = document.getElementById("payment-success");
-const successTransactionId = document.getElementById("success-transaction-id");
-const successRequestId = document.getElementById("success-request-id");
-const successCourseName = document.getElementById("success-course-name");
-const successAmount = document.getElementById("success-amount");
-const openDashboardButton = document.getElementById("open-dashboard-btn");
-const summaryCourseName = document.getElementById("summary-course-name");
-const summaryCourseCopy = document.getElementById("summary-course-copy");
-const summaryOldPrice = document.getElementById("summary-old-price");
-const summaryPrice = document.getElementById("summary-price");
-const summaryRequestId = document.getElementById("summary-request-id");
-const summaryDelivery = document.getElementById("summary-delivery");
-const summarySupport = document.getElementById("summary-support");
-const summaryAccess = document.getElementById("summary-access");
-const summaryFullName = document.getElementById("summary-full-name");
-const summaryEmail = document.getElementById("summary-email");
-const summaryPhone = document.getElementById("summary-phone");
-const summaryCity = document.getElementById("summary-city");
-const summarySchedule = document.getElementById("summary-schedule");
-const summaryStart = document.getElementById("summary-start");
 
 let toastTimer;
 let verifyTimer;
-let checkout;
-const savedCheckout = readSavedCheckout();
+let expiryTimer;
+let checkout = null;
 
 function showToast(message) {
-  if (!toast) {
+  if (!elements.toast) {
     return;
   }
 
-  toast.textContent = message;
-  toast.classList.add("is-visible");
+  elements.toast.textContent = message;
+  elements.toast.classList.add("is-visible");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
-    toast.classList.remove("is-visible");
+    elements.toast.classList.remove("is-visible");
   }, 2800);
+}
+
+function setText(node, value) {
+  if (!node || value === undefined || value === null) {
+    return;
+  }
+
+  node.textContent = String(value);
+}
+
+function padTimeUnit(value) {
+  return String(value).padStart(2, "0");
 }
 
 function readSavedCheckout() {
@@ -87,7 +96,32 @@ function readSavedCheckout() {
   }
 }
 
-function getNextMonday(date = new Date()) {
+function persistCheckout(nextCheckout) {
+  try {
+    sessionStorage.setItem(CHECKOUT_KEY, JSON.stringify(nextCheckout));
+  } catch {
+    // Ignore storage errors for static flow.
+  }
+}
+
+function getCourse(courseName) {
+  return (
+    COURSE_CATALOG[courseName] ||
+    COURSE_CATALOG["Recorded Python Full Course"] ||
+    {}
+  );
+}
+
+function createFallbackRequestId() {
+  return `APW-${Date.now().toString().slice(-6)}`;
+}
+
+function createTransactionId() {
+  const randomBlock = Math.floor(Math.random() * 900000 + 100000);
+  return `TXN-${Date.now().toString().slice(-6)}-${randomBlock}`;
+}
+
+function getNextLiveStartLabel(date = new Date()) {
   const now = new Date(date);
   const nextMonday = new Date(now);
   const day = now.getDay();
@@ -100,55 +134,71 @@ function getNextMonday(date = new Date()) {
   }
 
   nextMonday.setDate(now.getDate() + daysUntilMonday);
-  return nextMonday;
-}
 
-function formatDateLabel(date) {
   return new Intl.DateTimeFormat("en-IN", {
     weekday: "long",
     day: "numeric",
     month: "short",
     hour: "numeric",
     minute: "2-digit",
-  }).format(date);
+  }).format(nextMonday);
 }
 
-function createFallbackRequestId() {
-  return `APW-${Date.now().toString().slice(-6)}`;
+function getValidTimestamp(value, fallbackValue) {
+  const timestamp = new Date(value).getTime();
+  return Number.isFinite(timestamp) ? timestamp : fallbackValue;
 }
 
-function createTransactionId() {
-  const randomBlock = Math.floor(Math.random() * 900000 + 100000);
-  return `TXN-${Date.now().toString().slice(-6)}-${randomBlock}`;
+function resolveLiveStart(course, storedStart) {
+  if (storedStart) {
+    return storedStart;
+  }
+
+  if (course.mode === "Live" || String(course.delivery || "").includes("Live")) {
+    return `Batch starts ${getNextLiveStartLabel()}`;
+  }
+
+  return course.start || "Instant access after confirmation";
 }
 
 function loadCheckout() {
   const params = new URLSearchParams(window.location.search);
-  const stored = savedCheckout;
+  const stored = readSavedCheckout();
+  const requestedCourseName = params.get("course") || stored.courseName || "Recorded Python Full Course";
+  const course = getCourse(requestedCourseName);
   const courseName =
-    params.get("course") ||
-    stored.courseName ||
-    "Recorded Python Full Course";
-  const course = COURSE_PAYMENT_MAP[courseName] || COURSE_PAYMENT_MAP["Recorded Python Full Course"];
+    requestedCourseName in COURSE_CATALOG
+      ? requestedCourseName
+      : "Recorded Python Full Course";
+  const createdAt =
+    stored.createdAt || new Date().toISOString();
+  const createdAtMs = getValidTimestamp(createdAt, Date.now());
+  const expiresAt =
+    stored.expiresAt || new Date(createdAtMs + PAYMENT_TIMEOUT_MS).toISOString();
   const requestId = params.get("requestId") || stored.requestId || createFallbackRequestId();
-  const startDate = getNextMonday();
 
   return {
     requestId,
     courseName,
-    copy: stored.copy || course.copy,
-    oldPrice: stored.oldPrice || course.oldPrice,
-    price: stored.amountLabel || stored.price || course.price,
-    qrImage: course.qrImage,
-    delivery: stored.delivery || course.delivery,
-    support: stored.support || course.support,
-    access: stored.access || course.access,
-    start:
-      courseName === "Live Python Full Course"
-        ? `Batch starts ${formatDateLabel(startDate)}`
-        : stored.start || course.start,
+    createdAt,
+    expiresAt,
+    transactionId: stored.transactionId || "",
+    paymentStatus: stored.paymentStatus || "pending",
+    copy: stored.copy || course.copy || "",
+    detail: stored.detail || course.detail || "",
+    oldPrice: stored.oldPrice || course.oldPrice || "",
+    price: stored.amountLabel || stored.price || course.price || "Rs. 15,000",
+    amountValue: stored.amountValue || course.amountValue || 15000,
+    qrImage: course.qrImage || "assets/images/payment-15000.png",
+    category: course.category || "Python Core",
+    teacher: stored.teacher || course.teacher || "Atuls Patel",
+    delivery: stored.delivery || course.delivery || "Recorded Batch",
+    access: stored.access || course.access || "Lifetime access",
+    duration: stored.duration || course.duration || "16 weeks",
+    level: stored.level || course.level || "Beginner to intermediate",
+    start: resolveLiveStart(course, stored.start),
     fullName: stored.fullName || "Python Learner",
-    email: stored.email || "student@atulspythonwallah.com",
+    email: stored.email || "student@pythonwallah.com",
     phone: stored.phone || "Not shared",
     city: stored.city || "Not shared",
     preferredSchedule: stored.preferredSchedule || "Flexible self-paced",
@@ -156,195 +206,222 @@ function loadCheckout() {
 }
 
 function renderCheckout(data) {
-  if (backToEnrollment) {
-    backToEnrollment.href = `enroll.html?course=${encodeURIComponent(data.courseName)}`;
+  if (elements.backToEnrollment) {
+    elements.backToEnrollment.href = `enroll.html?course=${encodeURIComponent(data.courseName)}`;
   }
 
-  if (heroCoursePill) {
-    heroCoursePill.textContent = data.courseName;
+  setText(elements.heroCoursePill, data.courseName);
+  setText(elements.heroRequestPill, `Request ID: ${data.requestId}`);
+  setText(elements.heroAmountPill, `Pay ${data.price}`);
+  setText(elements.gatewayTitle, `${data.courseName} Payment`);
+  setText(elements.paymentCourseCategory, data.category);
+  setText(elements.paymentAmount, data.price);
+  setText(elements.paymentTeacher, data.teacher);
+  setText(elements.paymentDuration, data.duration);
+  setText(elements.paymentLevel, data.level);
+  setText(elements.paymentReference, data.requestId);
+  setText(elements.paymentProgramName, data.courseName);
+  setText(elements.summaryCourseName, data.courseName);
+  setText(elements.summaryCourseCopy, data.copy);
+  setText(elements.summaryOldPrice, data.oldPrice);
+  setText(elements.summaryPrice, data.price);
+  setText(elements.summaryRequestId, data.requestId);
+  setText(elements.summaryCategory, data.category);
+  setText(elements.summaryTeacher, data.teacher);
+  setText(elements.summaryDelivery, data.delivery);
+  setText(elements.summaryAccess, data.access);
+  setText(elements.summaryDuration, data.duration);
+  setText(elements.summaryFullName, data.fullName);
+  setText(elements.summaryEmail, data.email);
+  setText(elements.summaryPhone, data.phone);
+  setText(elements.summaryCity, data.city);
+  setText(elements.summarySchedule, data.preferredSchedule);
+  setText(elements.summaryStart, data.start);
+  setText(elements.supportRequestId, data.requestId);
+
+  if (elements.paymentQr) {
+    elements.paymentQr.src = data.qrImage;
+    elements.paymentQr.alt = `${data.courseName} QR payment code`;
+  }
+}
+
+function setGatewayStatus(kind, chipText, label, title, copy) {
+  if (elements.paymentStatusChip) {
+    elements.paymentStatusChip.classList.remove(
+      "is-pending",
+      "is-checking",
+      "is-success",
+      "is-expired"
+    );
+    elements.paymentStatusChip.classList.add(kind);
+    elements.paymentStatusChip.textContent = chipText;
   }
 
-  if (heroRequestPill) {
-    heroRequestPill.textContent = `Request ID: ${data.requestId}`;
+  if (elements.statusCard) {
+    elements.statusCard.classList.remove("is-checking", "is-success", "is-expired");
+
+    if (kind === "is-checking") {
+      elements.statusCard.classList.add("is-checking");
+    }
+
+    if (kind === "is-success") {
+      elements.statusCard.classList.add("is-success");
+    }
+
+    if (kind === "is-expired") {
+      elements.statusCard.classList.add("is-expired");
+    }
   }
 
-  if (heroAmountPill) {
-    heroAmountPill.textContent = `Pay ${data.price}`;
-  }
-
-  if (gatewayTitle) {
-    gatewayTitle.textContent = `${data.courseName} Payment`;
-  }
-
-  if (paymentAmount) {
-    paymentAmount.textContent = data.price;
-  }
-
-  if (paymentQr) {
-    paymentQr.src = data.qrImage;
-    paymentQr.alt = `${data.courseName} QR payment code`;
-  }
-
-  if (paymentReference) {
-    paymentReference.textContent = data.requestId;
-  }
-
-  if (summaryCourseName) {
-    summaryCourseName.textContent = data.courseName;
-  }
-
-  if (summaryCourseCopy) {
-    summaryCourseCopy.textContent = data.copy;
-  }
-
-  if (summaryOldPrice) {
-    summaryOldPrice.textContent = data.oldPrice;
-  }
-
-  if (summaryPrice) {
-    summaryPrice.textContent = data.price;
-  }
-
-  if (summaryRequestId) {
-    summaryRequestId.textContent = data.requestId;
-  }
-
-  if (summaryDelivery) {
-    summaryDelivery.textContent = data.delivery;
-  }
-
-  if (summarySupport) {
-    summarySupport.textContent = data.support;
-  }
-
-  if (summaryAccess) {
-    summaryAccess.textContent = data.access;
-  }
-
-  if (summaryFullName) {
-    summaryFullName.textContent = data.fullName;
-  }
-
-  if (summaryEmail) {
-    summaryEmail.textContent = data.email;
-  }
-
-  if (summaryPhone) {
-    summaryPhone.textContent = data.phone;
-  }
-
-  if (summaryCity) {
-    summaryCity.textContent = data.city;
-  }
-
-  if (summarySchedule) {
-    summarySchedule.textContent = data.preferredSchedule;
-  }
-
-  if (summaryStart) {
-    summaryStart.textContent = data.start;
-  }
+  setText(elements.statusLabel, label);
+  setText(elements.statusTitle, title);
+  setText(elements.statusCopy, copy);
 }
 
 function setPendingState(isChecking = false) {
-  if (paymentStatusChip) {
-    paymentStatusChip.classList.remove("is-success");
-    paymentStatusChip.classList.add("is-pending");
-    paymentStatusChip.textContent = isChecking ? "Checking payment" : "Awaiting payment";
+  const chipText = isChecking ? "Checking payment" : "Awaiting payment";
+  const label = isChecking ? "Verifying now" : "Payment pending";
+  const title = isChecking ? "Checking your payment status" : "Waiting for your QR payment";
+  const copy = isChecking
+    ? "Hold on for a moment while the gateway verifies the request and payable amount."
+    : "Complete the UPI payment using the QR code, then verify the order to unlock the dashboard.";
+
+  setGatewayStatus(isChecking ? "is-checking" : "is-pending", chipText, label, title, copy);
+
+  if (elements.checkPaymentButton) {
+    elements.checkPaymentButton.disabled = Boolean(isChecking);
+    elements.checkPaymentButton.textContent = isChecking ? "Checking..." : "Check Payment";
   }
 
-  if (statusLabel) {
-    statusLabel.textContent = isChecking ? "Verifying now" : "Payment pending";
-  }
-
-  if (statusTitle) {
-    statusTitle.textContent = isChecking
-      ? "Checking your payment status"
-      : "Waiting for your QR payment";
-  }
-
-  if (statusCopy) {
-    statusCopy.textContent = isChecking
-      ? "Hold on for a moment while we verify the payment for this order."
-      : "Complete the UPI payment with the QR on the left, then use the button below to verify the order.";
+  if (elements.retryPaymentButton) {
+    elements.retryPaymentButton.hidden = Boolean(isChecking);
+    elements.retryPaymentButton.disabled = false;
   }
 }
 
-function setSuccessState() {
-  const transactionId = createTransactionId();
+function setExpiredState() {
+  window.clearTimeout(verifyTimer);
+  setGatewayStatus(
+    "is-expired",
+    "Request expired",
+    "Expired",
+    "This payment request timed out",
+    "Refresh the request to generate a fresh 15-minute payment window before trying again."
+  );
 
-  if (paymentStatusChip) {
-    paymentStatusChip.classList.remove("is-pending");
-    paymentStatusChip.classList.add("is-success");
-    paymentStatusChip.textContent = "Payment received";
+  if (elements.checkPaymentButton) {
+    elements.checkPaymentButton.disabled = true;
+    elements.checkPaymentButton.textContent = "Expired";
   }
 
-  if (statusLabel) {
-    statusLabel.textContent = "Confirmed";
+  if (elements.retryPaymentButton) {
+    elements.retryPaymentButton.hidden = false;
+    elements.retryPaymentButton.disabled = false;
+  }
+}
+
+function setSuccessState(transactionId) {
+  const confirmedTransactionId = transactionId || createTransactionId();
+
+  checkout.paymentStatus = "paid";
+  checkout.transactionId = confirmedTransactionId;
+  persistCheckout(checkout);
+
+  window.clearInterval(expiryTimer);
+
+  setGatewayStatus(
+    "is-success",
+    "Payment received",
+    "Confirmed",
+    "Payment verified successfully",
+    `We have marked ${checkout.price} as received for ${checkout.courseName}.`
+  );
+
+  if (elements.checkPaymentButton) {
+    elements.checkPaymentButton.disabled = true;
+    elements.checkPaymentButton.textContent = "Payment Received";
   }
 
-  if (statusTitle) {
-    statusTitle.textContent = "Payment verified successfully";
+  if (elements.retryPaymentButton) {
+    elements.retryPaymentButton.hidden = true;
   }
 
-  if (statusCopy) {
-    statusCopy.textContent = `We have marked ${checkout.price} as successfully received for ${checkout.courseName}.`;
+  if (elements.paymentSuccess) {
+    elements.paymentSuccess.hidden = false;
   }
 
-  if (checkPaymentButton) {
-    checkPaymentButton.disabled = true;
-    checkPaymentButton.textContent = "Payment Received";
-  }
-
-  if (retryPaymentButton) {
-    retryPaymentButton.hidden = true;
-  }
-
-  if (paymentSuccess) {
-    paymentSuccess.hidden = false;
-  }
-
-  if (successTransactionId) {
-    successTransactionId.textContent = transactionId;
-  }
-
-  if (successRequestId) {
-    successRequestId.textContent = checkout.requestId;
-  }
-
-  if (successCourseName) {
-    successCourseName.textContent = checkout.courseName;
-  }
-
-  if (successAmount) {
-    successAmount.textContent = checkout.price;
-  }
-
+  setText(elements.successTitle, "Your payment has been confirmed successfully.");
+  setText(
+    elements.successText,
+    "Your seat is secured. Continue to the student dashboard to access program details, schedule, resources, notes, quizzes, and AI tools."
+  );
+  setText(elements.successTransactionId, confirmedTransactionId);
+  setText(elements.successRequestId, checkout.requestId);
+  setText(elements.successCourseName, checkout.courseName);
+  setText(elements.successAmount, checkout.price);
   showToast("Payment successful.");
 }
 
-function handleCheckPayment() {
-  if (!checkPaymentButton) {
+function updateExpiryClock() {
+  const expiresAt = getValidTimestamp(checkout.expiresAt, Date.now());
+  const difference = Math.max(0, expiresAt - Date.now());
+  const totalSeconds = Math.floor(difference / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  setText(elements.paymentExpiryMinutes, padTimeUnit(minutes));
+  setText(elements.paymentExpirySeconds, padTimeUnit(seconds));
+
+  if (difference === 0 && checkout.paymentStatus !== "paid") {
+    setExpiredState();
+  }
+}
+
+function startExpiryTimer() {
+  window.clearInterval(expiryTimer);
+  updateExpiryClock();
+
+  if (checkout.paymentStatus === "paid") {
     return;
   }
 
-  checkPaymentButton.disabled = true;
-  checkPaymentButton.textContent = "Checking...";
+  expiryTimer = window.setInterval(updateExpiryClock, 1000);
+}
 
-  if (retryPaymentButton) {
-    retryPaymentButton.hidden = true;
+function handleCheckPayment() {
+  if (!elements.checkPaymentButton || checkout.paymentStatus === "paid") {
+    return;
+  }
+
+  const expiresAt = getValidTimestamp(checkout.expiresAt, Date.now());
+  if (expiresAt <= Date.now()) {
+    setExpiredState();
+    showToast("This request expired. Please refresh the payment.");
+    return;
   }
 
   setPendingState(true);
-
   window.clearTimeout(verifyTimer);
   verifyTimer = window.setTimeout(() => {
     setSuccessState();
-  }, 1200);
+  }, 1400);
 }
 
 function retryPayment() {
-  window.location.reload();
+  const now = Date.now();
+  checkout.createdAt = new Date(now).toISOString();
+  checkout.expiresAt = new Date(now + PAYMENT_TIMEOUT_MS).toISOString();
+  checkout.paymentStatus = "pending";
+  checkout.transactionId = "";
+  persistCheckout(checkout);
+
+  if (elements.paymentSuccess) {
+    elements.paymentSuccess.hidden = true;
+  }
+
+  setPendingState(false);
+  startExpiryTimer();
+  showToast("A fresh payment window has been created.");
 }
 
 function openDashboard() {
@@ -354,7 +431,7 @@ function openDashboard() {
       `Payment successful for ${checkout.courseName}. Your seat is now reserved.`
     );
   } catch {
-    // Ignore storage errors and continue.
+    // Ignore storage errors and continue to dashboard.
   }
 
   window.location.href = "dashboard.html";
@@ -362,12 +439,21 @@ function openDashboard() {
 
 checkout = loadCheckout();
 renderCheckout(checkout);
-setPendingState(false);
 
-if (!savedCheckout.courseName && !new URLSearchParams(window.location.search).get("requestId")) {
+if (checkout.paymentStatus === "paid") {
+  setSuccessState(checkout.transactionId);
+} else {
+  setPendingState(false);
+  startExpiryTimer();
+}
+
+if (!readSavedCheckout().courseName && !new URLSearchParams(window.location.search).get("requestId")) {
   showToast("Showing the default payment view because no saved checkout details were found.");
 }
 
-checkPaymentButton?.addEventListener("click", handleCheckPayment);
-retryPaymentButton?.addEventListener("click", retryPayment);
-openDashboardButton?.addEventListener("click", openDashboard);
+elements.checkPaymentButton?.addEventListener("click", handleCheckPayment);
+elements.retryPaymentButton?.addEventListener("click", retryPayment);
+elements.openDashboardButton?.addEventListener("click", openDashboard);
+elements.upiMethodChip?.addEventListener("click", () => {
+  showToast("UPI QR is already selected as the active payment method.");
+});

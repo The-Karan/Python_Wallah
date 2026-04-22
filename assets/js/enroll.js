@@ -1,37 +1,6 @@
-const CHECKOUT_KEY = "python_wallah_checkout";
-
-const COURSE_CATALOG = {
-  "Recorded Python Full Course": {
-    copy: "A structured self-paced Python journey with guided projects and revision support.",
-    oldPrice: "Rs. 35,000",
-    price: "Rs. 15,000",
-    amountValue: 15000,
-    delivery: "Recorded Batch",
-    support: "Assignment review",
-    access: "Lifetime access",
-    outcome: "Project-ready Python",
-    points: [
-      "Python basics to advanced logic and functions.",
-      "Projects, assignments, and revision support.",
-      "Cleaner learning flow with guided progression.",
-    ],
-  },
-  "Live Python Full Course": {
-    copy: "A mentor-led Python cohort with live classes, direct help, and stronger accountability.",
-    oldPrice: "Rs. 40,000",
-    price: "Rs. 17,000",
-    amountValue: 17000,
-    delivery: "Live Batch",
-    support: "Live mentor support",
-    access: "Class recordings included",
-    outcome: "Live project momentum",
-    points: [
-      "Live classes with doubt-solving and coding reviews.",
-      "Assignments, recordings, and portfolio-ready work.",
-      "Faster progress with direct teaching support.",
-    ],
-  },
-};
+const PLATFORM = window.PYTHON_WALLAH_PLATFORM || {};
+const CHECKOUT_KEY = PLATFORM.CHECKOUT_KEY || "python_wallah_checkout";
+const COURSE_CATALOG = PLATFORM.COURSE_CATALOG || {};
 
 const enrollForm = document.getElementById("enroll-form");
 const courseSelect = document.getElementById("course-name");
@@ -45,6 +14,9 @@ const summarySupport = document.getElementById("summary-support");
 const summaryAccess = document.getElementById("summary-access");
 const summaryOutcome = document.getElementById("summary-outcome");
 const summaryPoints = document.getElementById("summary-points");
+
+const defaultCourseName = "Recorded Python Full Course";
+const courseNames = Object.keys(COURSE_CATALOG);
 
 function setSubmitState(isBusy) {
   const submitButton = enrollForm?.querySelector("button[type='submit']");
@@ -63,6 +35,20 @@ function setSubmitState(isBusy) {
   submitButton.textContent = submitButton.dataset.defaultLabel || "Proceed to Secure Payment";
 }
 
+function populateCourseOptions() {
+  if (!courseSelect || !courseNames.length) {
+    return;
+  }
+
+  courseSelect.innerHTML = courseNames
+    .map((courseName) => `<option value="${courseName}">${courseName}</option>`)
+    .join("");
+}
+
+function getCourse(courseName) {
+  return COURSE_CATALOG[courseName] || COURSE_CATALOG[defaultCourseName] || {};
+}
+
 function getSelectedCourseName() {
   const requestedCourse = new URLSearchParams(window.location.search).get("course");
   if (requestedCourse && COURSE_CATALOG[requestedCourse]) {
@@ -74,11 +60,11 @@ function getSelectedCourseName() {
     return currentSelection;
   }
 
-  return "Recorded Python Full Course";
+  return defaultCourseName;
 }
 
 function renderCourseSummary(courseName) {
-  const course = COURSE_CATALOG[courseName] || COURSE_CATALOG["Recorded Python Full Course"];
+  const course = getCourse(courseName);
 
   if (courseSelect) {
     courseSelect.value = courseName;
@@ -93,35 +79,35 @@ function renderCourseSummary(courseName) {
   }
 
   if (summaryCourseCopy) {
-    summaryCourseCopy.textContent = course.copy;
+    summaryCourseCopy.textContent = course.copy || "";
   }
 
   if (summaryOldPrice) {
-    summaryOldPrice.textContent = course.oldPrice;
+    summaryOldPrice.textContent = course.oldPrice || "";
   }
 
   if (summaryPrice) {
-    summaryPrice.textContent = course.price;
+    summaryPrice.textContent = course.price || "";
   }
 
   if (summaryDelivery) {
-    summaryDelivery.textContent = course.delivery;
+    summaryDelivery.textContent = course.delivery || "";
   }
 
   if (summarySupport) {
-    summarySupport.textContent = course.support;
+    summarySupport.textContent = course.support || "";
   }
 
   if (summaryAccess) {
-    summaryAccess.textContent = course.access;
+    summaryAccess.textContent = course.access || "";
   }
 
   if (summaryOutcome) {
-    summaryOutcome.textContent = course.outcome;
+    summaryOutcome.textContent = course.outcome || "";
   }
 
   if (summaryPoints) {
-    summaryPoints.innerHTML = course.points.map((point) => `<li>${point}</li>`).join("");
+    summaryPoints.innerHTML = (course.points || []).map((point) => `<li>${point}</li>`).join("");
   }
 }
 
@@ -131,7 +117,7 @@ function createRequestId() {
 
 function saveCheckout(formData) {
   const courseName = String(formData.get("course_name") || "").trim();
-  const course = COURSE_CATALOG[courseName] || COURSE_CATALOG["Recorded Python Full Course"];
+  const course = getCourse(courseName);
 
   sessionStorage.setItem(
     CHECKOUT_KEY,
@@ -139,6 +125,7 @@ function saveCheckout(formData) {
       requestId: createRequestId(),
       courseName,
       copy: course.copy,
+      detail: course.detail,
       oldPrice: course.oldPrice,
       amountLabel: course.price,
       amountValue: course.amountValue,
@@ -146,6 +133,9 @@ function saveCheckout(formData) {
       support: course.support,
       access: course.access,
       outcome: course.outcome,
+      duration: course.duration,
+      level: course.level,
+      teacher: course.teacher,
       fullName: String(formData.get("full_name") || "").trim(),
       email: String(formData.get("email") || "").trim(),
       phone: String(formData.get("phone") || "").trim(),
@@ -164,6 +154,8 @@ function redirectToPayment(courseName) {
   window.location.href = paymentUrl.toString();
 }
 
+populateCourseOptions();
+
 courseSelect?.addEventListener("change", () => {
   const courseName = courseSelect.value;
   renderCourseSummary(courseName);
@@ -176,7 +168,7 @@ enrollForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const formData = new FormData(enrollForm);
-  const courseName = String(formData.get("course_name") || "").trim();
+  const courseName = String(formData.get("course_name") || "").trim() || defaultCourseName;
 
   setSubmitState(true);
   saveCheckout(formData);

@@ -1,5 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap");
+
 :root {
   --bg: #eef3ff;
+  --bg-top: #fafcff;
   --surface: rgba(255, 255, 255, 0.94);
   --surface-strong: #ffffff;
   --text: #122444;
@@ -12,12 +15,41 @@
   --emerald: #119a72;
   --emerald-soft: rgba(17, 154, 114, 0.12);
   --danger: #d4557f;
+  --danger-soft: rgba(212, 85, 127, 0.14);
+  --header-bg: rgba(255, 255, 255, 0.84);
+  --brand-shell: #ffffff;
+  --ghost-bg: rgba(255, 255, 255, 0.88);
+  --ghost-line: rgba(18, 36, 68, 0.12);
   --shadow-lg: 0 28px 72px rgba(18, 36, 68, 0.16);
   --shadow-md: 0 18px 38px rgba(18, 36, 68, 0.1);
   --radius-xl: 32px;
   --radius-lg: 24px;
   --radius-md: 18px;
-  --container: min(1180px, calc(100% - 32px));
+  --container: min(1180px, calc(100% - 16px));
+}
+
+html[data-theme="dark"] {
+  --bg: #08111f;
+  --bg-top: #0b1424;
+  --surface: rgba(15, 26, 44, 0.94);
+  --surface-strong: #111d31;
+  --text: #eef4ff;
+  --muted: #aab8cc;
+  --line: rgba(188, 210, 243, 0.14);
+  --primary: #79a8ff;
+  --primary-soft: rgba(121, 168, 255, 0.18);
+  --amber: #f1be68;
+  --amber-soft: rgba(241, 190, 104, 0.18);
+  --emerald: #52c9a2;
+  --emerald-soft: rgba(82, 201, 162, 0.16);
+  --danger: #f08fae;
+  --danger-soft: rgba(240, 143, 174, 0.18);
+  --header-bg: rgba(8, 17, 31, 0.84);
+  --brand-shell: rgba(255, 255, 255, 0.06);
+  --ghost-bg: rgba(255, 255, 255, 0.04);
+  --ghost-line: rgba(188, 210, 243, 0.14);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 18px 38px rgba(0, 0, 0, 0.24);
 }
 
 * {
@@ -30,12 +62,15 @@ html {
 
 body {
   margin: 0;
-  font-family: "Reddit Sans", "Segoe UI", sans-serif;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
   color: var(--text);
   background:
     radial-gradient(circle at top left, rgba(36, 88, 230, 0.12), transparent 28%),
     radial-gradient(circle at top right, rgba(239, 178, 52, 0.18), transparent 24%),
-    linear-gradient(180deg, #fafcff 0%, #f1f5ff 100%);
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
 }
 
 body::before {
@@ -64,6 +99,10 @@ button {
   margin: 0 auto;
 }
 
+.payment-header .container {
+  width: min(84%, 1320px);
+}
+
 .payment-shell {
   min-height: 100vh;
   position: relative;
@@ -73,7 +112,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.84);
+  background: var(--header-bg);
   border-bottom: 1px solid rgba(18, 36, 68, 0.08);
   backdrop-filter: blur(18px);
 }
@@ -82,7 +121,16 @@ button {
 .header-actions,
 .hero-pills,
 .panel-head,
-.action-row {
+.merchant-strip,
+.merchant-profile,
+.merchant-badges,
+.gateway-methods,
+.gateway-screen-top,
+.app-pills,
+.support-grid,
+.action-row,
+.summary-price,
+.learner-header {
   display: flex;
   align-items: center;
 }
@@ -104,14 +152,14 @@ button {
   height: 58px;
   border-radius: 999px;
   overflow: hidden;
-  background: #fff;
+  background: var(--brand-shell);
   box-shadow: 0 14px 28px rgba(18, 36, 68, 0.14);
 }
 
 .brand-mark img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  object-fit: contain;
 }
 
 .brand-copy strong,
@@ -120,7 +168,9 @@ button {
 }
 
 .brand-copy strong {
-  font-size: 1.04rem;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .brand-copy span {
@@ -134,7 +184,8 @@ button {
 }
 
 .solid-btn,
-.ghost-btn {
+.ghost-btn,
+.method-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -143,11 +194,20 @@ button {
   border-radius: 999px;
   border: 0;
   cursor: pointer;
-  font-weight: 800;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-weight: 700;
   transition:
     transform 0.22s ease,
     box-shadow 0.22s ease,
     background 0.22s ease;
+}
+
+.solid-btn:focus-visible,
+.ghost-btn:focus-visible,
+.method-chip:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(36, 88, 230, 0.28);
+  outline-offset: 3px;
 }
 
 .solid-btn {
@@ -157,18 +217,58 @@ button {
 }
 
 .ghost-btn {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--ghost-bg);
   color: var(--text);
-  border: 1px solid rgba(18, 36, 68, 0.12);
+  border: 1px solid var(--ghost-line);
+}
+
+.method-chip {
+  min-height: 42px;
+  background: rgba(18, 36, 68, 0.05);
+  color: var(--muted);
+  border: 1px solid rgba(18, 36, 68, 0.08);
+  box-shadow: none;
+}
+
+.method-chip.is-active {
+  background: rgba(36, 88, 230, 0.12);
+  border-color: rgba(36, 88, 230, 0.18);
+  color: var(--primary);
 }
 
 .solid-btn:hover,
-.ghost-btn:hover {
+.ghost-btn:hover,
+.method-chip:hover {
   transform: translateY(-2px);
 }
 
+.gateway-panel,
+.summary-card,
+.status-card,
+.steps-card,
+.support-card,
+.payment-success,
+.gateway-screen {
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.gateway-panel:hover,
+.summary-card:hover,
+.status-card:hover,
+.steps-card:hover,
+.support-card:hover,
+.payment-success:hover,
+.gateway-screen:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px rgba(18, 36, 68, 0.14);
+}
+
 .solid-btn:disabled,
-.ghost-btn:disabled {
+.ghost-btn:disabled,
+.method-chip:disabled {
   opacity: 0.72;
   transform: none;
   cursor: not-allowed;
@@ -176,7 +276,7 @@ button {
 }
 
 .payment-main {
-  padding: 36px 0 64px;
+  padding: 36px 0 72px;
 }
 
 .payment-hero,
@@ -232,7 +332,8 @@ button {
 
 .hero-copy h1 {
   max-width: 14ch;
-  font-size: clamp(2rem, 3.8vw, 3.7rem);
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-weight: 700;
 }
 
 .hero-copy p,
@@ -254,15 +355,20 @@ button {
   margin-top: 22px;
 }
 
-.hero-pills span {
+.hero-pills span,
+.merchant-badges span,
+.app-pills span {
   display: inline-flex;
   align-items: center;
   min-height: 38px;
   padding: 0 16px;
   border-radius: 999px;
+  font-weight: 700;
+}
+
+.hero-pills span {
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  font-weight: 700;
 }
 
 .hero-security,
@@ -282,7 +388,8 @@ button {
 .hero-security strong {
   display: block;
   margin-bottom: 12px;
-  font-size: 1.05rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .hero-security ul,
@@ -316,19 +423,26 @@ button {
   margin-bottom: 20px;
 }
 
+.panel-head h2 {
+  font-size: clamp(1.32rem, 1.8vw, 1.72rem);
+  font-weight: 700;
+}
+
 .status-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 700;
+  background: rgba(36, 88, 230, 0.1);
+  color: var(--primary);
 }
 
-.status-chip.is-pending {
-  background: var(--amber-soft);
-  color: #8c5d00;
+.status-chip.is-pending,
+.status-chip.is-checking {
+  background: rgba(36, 88, 230, 0.1);
+  color: var(--primary);
 }
 
 .status-chip.is-success {
@@ -336,201 +450,305 @@ button {
   color: var(--emerald);
 }
 
+.status-chip.is-expired {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.merchant-strip {
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: rgba(18, 36, 68, 0.03);
+  border: 1px solid rgba(18, 36, 68, 0.08);
+}
+
+.merchant-profile {
+  gap: 14px;
+}
+
+.merchant-avatar,
+.learner-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff, #f4f8ff);
+  box-shadow: 0 12px 26px rgba(18, 36, 68, 0.12);
+}
+
+.merchant-avatar img,
+.learner-avatar img {
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  object-fit: contain;
+}
+
+.merchant-profile strong,
+.merchant-profile span {
+  display: block;
+}
+
+.merchant-profile span {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.merchant-badges,
+.gateway-methods,
+.app-pills {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.merchant-badges span,
+.app-pills span {
+  min-height: 34px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(18, 36, 68, 0.08);
+}
+
+.gateway-methods {
+  margin: 20px 0;
+}
+
+.gateway-methods .method-chip {
+  flex: 1 1 140px;
+}
+
 .gateway-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.74fr);
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+  gap: 20px;
 }
 
 .gateway-screen,
 .status-card,
 .steps-card,
+.support-card,
 .payment-success {
+  padding: 22px;
   border-radius: var(--radius-md);
+  background: var(--surface-strong);
   border: 1px solid rgba(18, 36, 68, 0.08);
 }
 
 .gateway-screen {
-  padding: 20px;
   background:
-    radial-gradient(circle at top right, rgba(36, 88, 230, 0.08), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(246, 249, 255, 0.98));
+    radial-gradient(circle at top right, rgba(36, 88, 230, 0.08), transparent 24%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
 }
 
 .gateway-screen-top,
-.app-pills,
-.upi-copy,
-.summary-grid,
-.learner-grid,
-.success-grid {
-  display: grid;
+.summary-price,
+.action-row {
+  justify-content: space-between;
   gap: 14px;
-}
-
-.gateway-screen-top {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
 }
 
 .screen-label,
 .summary-grid span,
 .learner-grid span,
-.success-grid span {
+.support-grid span,
+.success-grid span,
+.milestone-list span {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+}
+
+.gateway-screen-top strong,
+.gateway-info-grid strong,
+.gateway-meta-grid strong,
+.support-grid strong,
+.summary-grid strong,
+.learner-grid strong,
+.summary-price strong,
+.success-grid strong {
+  display: block;
+  margin-top: 6px;
 }
 
 .gateway-screen-top strong {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  line-height: 1;
+  font-size: 1.48rem;
+  font-weight: 700;
 }
 
-.app-pills {
-  grid-auto-flow: column;
-  gap: 8px;
-}
-
-.app-pills span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: #fff;
+.expiry-card {
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(18, 36, 68, 0.04);
   border: 1px solid rgba(18, 36, 68, 0.08);
-  font-size: 0.82rem;
-  font-weight: 800;
+  text-align: right;
+}
+
+.gateway-info-grid,
+.gateway-meta-grid,
+.summary-grid,
+.learner-grid,
+.support-grid,
+.success-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gateway-info-grid,
+.gateway-meta-grid {
+  margin-top: 20px;
+}
+
+.gateway-info-grid > div,
+.gateway-meta-grid > div,
+.summary-grid > div,
+.learner-grid > div,
+.support-grid > div,
+.success-grid > div {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(18, 36, 68, 0.03);
+  border: 1px solid rgba(18, 36, 68, 0.06);
 }
 
 .qr-stage {
-  margin: 20px 0;
-  padding: 16px;
+  display: grid;
+  place-items: center;
+  margin: 22px 0 0;
+  padding: 22px;
   border-radius: 24px;
-  background: linear-gradient(180deg, #fff 0%, #f9fbff 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background:
+    linear-gradient(180deg, rgba(36, 88, 230, 0.06), rgba(255, 255, 255, 0.9)),
+    #fff;
+  border: 1px solid rgba(18, 36, 68, 0.08);
 }
 
 .qr-stage img {
   display: block;
-  width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-  border-radius: 18px;
-}
-
-.upi-copy {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.upi-copy strong,
-.summary-grid strong,
-.learner-grid strong,
-.success-grid strong {
-  display: block;
-  margin-top: 7px;
-  line-height: 1.45;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
 .gateway-side {
   display: grid;
   gap: 16px;
+  align-content: start;
 }
 
-.status-card,
-.steps-card {
-  padding: 18px;
-  background: var(--surface-strong);
+.status-card {
+  background:
+    linear-gradient(180deg, rgba(36, 88, 230, 0.08), rgba(255, 255, 255, 0.96)),
+    #fff;
+}
+
+.status-card.is-checking {
+  background:
+    linear-gradient(180deg, rgba(36, 88, 230, 0.14), rgba(255, 255, 255, 0.96)),
+    #fff;
+}
+
+.status-card.is-success {
+  background:
+    linear-gradient(180deg, rgba(17, 154, 114, 0.12), rgba(255, 255, 255, 0.96)),
+    #fff;
+}
+
+.status-card.is-expired {
+  background:
+    linear-gradient(180deg, rgba(212, 85, 127, 0.12), rgba(255, 255, 255, 0.96)),
+    #fff;
+}
+
+.status-label,
+.success-kicker {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .status-label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  width: fit-content;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--primary-soft);
+  background: rgba(36, 88, 230, 0.1);
   color: var(--primary);
-  font-size: 0.84rem;
-  font-weight: 800;
 }
 
 .status-card h3,
+.payment-success h3 {
+  margin: 16px 0 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
 .steps-card strong,
-.success-copy h3 {
-  margin: 12px 0 8px;
+.support-card strong,
+.summary-card .eyebrow + h2,
+.milestone-list article strong {
+  display: block;
+}
+
+.support-grid {
+  margin-top: 16px;
 }
 
 .action-row {
-  gap: 12px;
   flex-wrap: wrap;
+}
+
+.action-row > * {
+  flex: 1 1 180px;
 }
 
 .payment-success {
   display: grid;
   gap: 18px;
-  margin-top: 18px;
-  padding: 22px;
+  margin-top: 20px;
   background:
-    radial-gradient(circle at top right, rgba(17, 154, 114, 0.16), transparent 34%),
-    linear-gradient(145deg, rgba(36, 88, 230, 0.06), rgba(255, 255, 255, 0.98));
-}
-
-.payment-success[hidden] {
-  display: none;
+    linear-gradient(180deg, rgba(17, 154, 114, 0.12), rgba(255, 255, 255, 0.98)),
+    #fff;
 }
 
 .success-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, var(--emerald), #42caa0);
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--emerald);
   color: #fff;
-  font-size: 2rem;
-  font-weight: 900;
-  box-shadow: 0 18px 30px rgba(17, 154, 114, 0.22);
+  font-size: 1.28rem;
+  font-weight: 700;
 }
 
 .success-kicker {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.84);
+  background: var(--emerald-soft);
   color: var(--emerald);
-  font-size: 0.84rem;
-  font-weight: 800;
 }
 
 .summary-panel {
   display: grid;
-  gap: 16px;
+  gap: 18px;
+  align-content: start;
 }
 
-.summary-course-name,
-.summary-card h2 {
-  font-size: 1.55rem;
+.summary-card p {
+  margin: 14px 0 0;
+  color: var(--muted);
 }
 
 .summary-price {
-  display: grid;
-  gap: 8px;
-  padding: 18px;
-  margin: 20px 0;
+  margin-top: 18px;
+  padding: 16px 18px;
   border-radius: 20px;
-  background:
-    radial-gradient(circle at top right, rgba(239, 178, 52, 0.18), transparent 32%),
-    linear-gradient(145deg, rgba(36, 88, 230, 0.06), rgba(255, 255, 255, 0.94));
+  background: rgba(18, 36, 68, 0.03);
+  border: 1px solid rgba(18, 36, 68, 0.08);
 }
 
 .summary-price span {
@@ -539,35 +757,88 @@ button {
 }
 
 .summary-price strong {
-  font-size: 2rem;
-  line-height: 1;
+  margin-top: 0;
+  font-size: 1.34rem;
+  font-weight: 700;
 }
 
 .summary-grid,
-.learner-grid,
-.success-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.learner-grid {
+  margin-top: 18px;
 }
 
-.learner-card {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 249, 255, 0.98));
+.learner-header {
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.learner-header strong,
+.learner-header span {
+  display: block;
+}
+
+.learner-header span {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.milestone-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.milestone-list article {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(18, 36, 68, 0.03);
+  border: 1px solid rgba(18, 36, 68, 0.06);
+}
+
+.milestone-list article strong {
+  margin-bottom: 6px;
+}
+
+html[data-theme="dark"] .gateway-panel,
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .status-card,
+html[data-theme="dark"] .steps-card,
+html[data-theme="dark"] .support-card,
+html[data-theme="dark"] .gateway-screen,
+html[data-theme="dark"] .summary-price,
+html[data-theme="dark"] .gateway-info-grid > div,
+html[data-theme="dark"] .gateway-meta-grid > div,
+html[data-theme="dark"] .milestone-list article {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-theme="dark"] .gateway-methods,
+html[data-theme="dark"] .merchant-strip,
+html[data-theme="dark"] .expiry-card,
+html[data-theme="dark"] .app-pills span,
+html[data-theme="dark"] .hero-pills span,
+html[data-theme="dark"] .merchant-badges span,
+html[data-theme="dark"] .status-label,
+html[data-theme="dark"] .method-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line);
 }
 
 .toast {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  z-index: 60;
-  min-width: 260px;
-  max-width: min(360px, calc(100vw - 32px));
-  padding: 14px 16px;
+  z-index: 70;
+  max-width: 320px;
+  padding: 14px 18px;
   border-radius: 18px;
-  background: rgba(15, 32, 62, 0.95);
+  background: rgba(18, 36, 68, 0.92);
   color: #fff;
-  box-shadow: 0 18px 32px rgba(15, 32, 62, 0.28);
+  box-shadow: var(--shadow-lg);
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   pointer-events: none;
   transition:
     opacity 0.22s ease,
@@ -579,52 +850,95 @@ button {
   transform: translateY(0);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1100px) {
   .payment-hero,
   .payment-grid,
   .gateway-layout {
     grid-template-columns: 1fr;
   }
+
+  .hero-copy h1 {
+    max-width: 100%;
+  }
 }
 
-@media (max-width: 720px) {
-  .header-inner {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 14px 0;
+@media (max-width: 900px) {
+  .payment-header .container {
+    width: var(--container);
   }
 
-  .header-actions,
-  .action-row {
+  .header-inner {
+    min-height: auto;
+    padding: 18px 0;
+    flex-wrap: wrap;
+  }
+
+  .header-actions {
     width: 100%;
   }
 
-  .gateway-screen-top,
+  .header-actions > * {
+    flex: 1 1 180px;
+  }
+
+  .gateway-info-grid,
+  .gateway-meta-grid,
   .summary-grid,
   .learner-grid,
-  .success-grid,
-  .upi-copy {
-    grid-template-columns: 1fr;
+  .support-grid,
+  .success-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .solid-btn,
-  .ghost-btn {
-    width: 100%;
+@media (max-width: 680px) {
+  .payment-main {
+    padding-top: 24px;
   }
 
   .payment-hero,
   .gateway-panel,
   .summary-card {
-    padding: 20px;
+    padding: 22px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+  .hero-pills,
+  .merchant-badges,
+  .app-pills,
+  .gateway-methods,
+  .action-row {
+    gap: 10px;
+  }
+
+  .gateway-info-grid,
+  .gateway-meta-grid,
+  .summary-grid,
+  .learner-grid,
+  .support-grid,
+  .success-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .merchant-strip,
+  .gateway-screen-top,
+  .summary-price {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .expiry-card {
+    width: 100%;
+    text-align: left;
+  }
+
+  .action-row > * {
+    flex-basis: 100%;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    max-width: none;
   }
 }

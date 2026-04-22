@@ -1,5 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap");
+
 :root {
   --bg: #f5f7ff;
+  --bg-top: #fbfcff;
   --surface: rgba(255, 255, 255, 0.94);
   --surface-strong: #ffffff;
   --text: #122444;
@@ -9,12 +12,36 @@
   --primary-soft: rgba(36, 88, 230, 0.14);
   --amber: #efb234;
   --amber-soft: rgba(239, 178, 52, 0.18);
+  --header-bg: rgba(255, 255, 255, 0.84);
+  --brand-shell: #ffffff;
+  --ghost-bg: rgba(255, 255, 255, 0.88);
+  --ghost-line: rgba(18, 36, 68, 0.12);
   --shadow-lg: 0 26px 64px rgba(18, 36, 68, 0.16);
   --shadow-md: 0 16px 34px rgba(18, 36, 68, 0.1);
   --radius-xl: 32px;
   --radius-lg: 24px;
   --radius-md: 18px;
-  --container: min(1160px, calc(100% - 32px));
+  --container: min(1160px, calc(100% - 16px));
+}
+
+html[data-theme="dark"] {
+  --bg: #08111f;
+  --bg-top: #0b1424;
+  --surface: rgba(15, 26, 44, 0.94);
+  --surface-strong: #111d31;
+  --text: #eef4ff;
+  --muted: #aab8cc;
+  --line: rgba(188, 210, 243, 0.14);
+  --primary: #79a8ff;
+  --primary-soft: rgba(121, 168, 255, 0.18);
+  --amber: #f1be68;
+  --amber-soft: rgba(241, 190, 104, 0.18);
+  --header-bg: rgba(8, 17, 31, 0.84);
+  --brand-shell: rgba(255, 255, 255, 0.06);
+  --ghost-bg: rgba(255, 255, 255, 0.04);
+  --ghost-line: rgba(188, 210, 243, 0.14);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.24);
 }
 
 * {
@@ -27,12 +54,15 @@ html {
 
 body {
   margin: 0;
-  font-family: "Reddit Sans", "Segoe UI", sans-serif;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
   color: var(--text);
   background:
     radial-gradient(circle at top left, rgba(36, 88, 230, 0.12), transparent 28%),
     radial-gradient(circle at top right, rgba(239, 178, 52, 0.2), transparent 24%),
-    linear-gradient(180deg, #fbfcff 0%, #f3f7ff 100%);
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
 }
 
 body::before {
@@ -64,6 +94,10 @@ select {
   margin: 0 auto;
 }
 
+.enroll-header .container {
+  width: min(84%, 1240px);
+}
+
 .enroll-shell {
   min-height: 100vh;
   position: relative;
@@ -73,7 +107,7 @@ select {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.84);
+  background: var(--header-bg);
   border-bottom: 1px solid rgba(18, 36, 68, 0.08);
   backdrop-filter: blur(18px);
 }
@@ -103,14 +137,14 @@ select {
   height: 58px;
   border-radius: 999px;
   overflow: hidden;
-  background: #fff;
+  background: var(--brand-shell);
   box-shadow: 0 14px 28px rgba(18, 36, 68, 0.14);
 }
 
 .brand-mark img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  object-fit: contain;
 }
 
 .brand-copy strong,
@@ -119,7 +153,9 @@ select {
 }
 
 .brand-copy strong {
-  font-size: 1.04rem;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .brand-copy span {
@@ -140,13 +176,24 @@ select {
   min-height: 46px;
   padding: 0 18px;
   border-radius: 999px;
-  font-weight: 800;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-weight: 700;
   border: 0;
   cursor: pointer;
   transition:
     transform 0.22s ease,
     box-shadow 0.22s ease,
     background 0.22s ease;
+}
+
+.solid-btn:focus-visible,
+.ghost-btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(36, 88, 230, 0.28);
+  outline-offset: 3px;
 }
 
 .solid-btn {
@@ -156,14 +203,30 @@ select {
 }
 
 .ghost-btn {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--ghost-bg);
   color: var(--text);
-  border: 1px solid rgba(18, 36, 68, 0.12);
+  border: 1px solid var(--ghost-line);
 }
 
 .solid-btn:hover,
 .ghost-btn:hover {
   transform: translateY(-2px);
+}
+
+.form-panel,
+.summary-card,
+.intro-aside {
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.form-panel:hover,
+.summary-card:hover,
+.intro-aside:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px rgba(18, 36, 68, 0.14);
 }
 
 .solid-btn:disabled {
@@ -230,7 +293,8 @@ select {
 
 .intro-copy h1 {
   max-width: 13ch;
-  font-size: clamp(2.1rem, 3.8vw, 3.8rem);
+  font-size: clamp(1.95rem, 3vw, 3.05rem);
+  font-weight: 700;
 }
 
 .intro-copy p,
@@ -278,7 +342,8 @@ select {
 .intro-aside strong {
   display: block;
   margin-bottom: 12px;
-  font-size: 1.05rem;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .intro-aside ul,
@@ -381,7 +446,8 @@ textarea {
 }
 
 .price-box strong {
-  font-size: 2rem;
+  font-size: 1.72rem;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -412,6 +478,26 @@ textarea {
 .summary-points li {
   margin-bottom: 10px;
   color: var(--muted);
+}
+
+html[data-theme="dark"] .intro-panel,
+html[data-theme="dark"] .form-panel,
+html[data-theme="dark"] .summary-card,
+html[data-theme="dark"] .summary-grid div,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .intro-pills span,
+html[data-theme="dark"] .price-box,
+html[data-theme="dark"] .summary-points {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--line);
 }
 
 .toast {
@@ -447,6 +533,10 @@ textarea {
 }
 
 @media (max-width: 720px) {
+  .enroll-header .container {
+    width: var(--container);
+  }
+
   .header-inner {
     flex-wrap: wrap;
     justify-content: center;

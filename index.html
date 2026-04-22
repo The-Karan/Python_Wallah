@@ -3,26 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atuls Python Wallah | Learn Python Live & Recorded</title>
+    <title>Python Wallah | Premium Python Learning Experience</title>
     <meta
       name="description"
-      content="Atuls Python Wallah is a Python-first static learning website with live classes, recorded batches, project-focused training, and a polished checkout flow."
+      content="Explore Python Wallah through a stronger multi-page experience with clearer programs, a transparent admission flow, and a more premium Python learning vibe."
     />
     <link rel="preconnect" href="https://static.pw.live" />
     <link rel="stylesheet" href="https://static.pw.live/fonts/reddit/font.css" />
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
     <script defer src="assets/js/script.js"></script>
+    <script defer src="assets/js/ai-assistant.js"></script>
   </head>
-  <body>
+  <body data-page="home">
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="#home" aria-label="Atuls Python Wallah home">
+        <a class="brand" href="index.html" aria-label="Python Wallah home">
           <span class="brand-mark" aria-hidden="true">
             <img src="assets/images/python-wallah-logo.png" alt="" />
           </span>
           <span class="brand-copy">
-            <strong>Atuls Python Wallah</strong>
-            <span>Live Python learning with real projects</span>
+            <strong>Python Wallah</strong>
+            <span>Structured Python learning with a stronger product feel</span>
           </span>
         </a>
 
@@ -38,11 +40,15 @@
           <span></span>
         </button>
 
-        <nav class="site-nav" id="site-nav">
-          <a href="#python-courses">Courses</a>
-          <a href="#why-us">Why Us</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#app">App</a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="index.html" data-page-link="home">Home</a>
+          <a href="courses.html" data-page-link="courses">Programs</a>
+          <a href="catalog.html" data-page-link="catalog">Catalog</a>
+          <a href="ai-lab.html" data-page-link="ai-lab">AI Lab</a>
+          <a href="experience.html" data-page-link="experience">Experience</a>
+          <a href="transparency.html" data-page-link="transparency">Transparency</a>
+          <a class="mobile-nav-link" href="dashboard.html">Dashboard</a>
+          <a class="mobile-nav-link mobile-nav-link-cta" href="enroll.html">Enroll Now</a>
         </nav>
 
         <div class="header-actions">
@@ -52,365 +58,412 @@
       </div>
     </header>
 
-    <main id="home">
-      <section class="hero-section">
-        <div class="hero-backdrop" aria-hidden="true"></div>
-        <div class="hero-grid-lines" aria-hidden="true"></div>
-
-        <div class="container hero-grid">
+    <main class="page-shell">
+      <section class="page-hero hero-home">
+        <div class="container hero-layout">
           <div class="hero-copy reveal-on-scroll">
-            <span class="eyebrow">Atuls Python Wallah</span>
-            <h1>Master Python with live guidance, real projects, and a cleaner learning path.</h1>
-            <p class="hero-text">
-              Learn Python through structured live cohorts and polished recorded lessons that
-              actually move you from basics to job-ready execution. Less noise, better
-              teaching flow, stronger outcomes.
+            <span class="eyebrow">Python Learning, Rebuilt With More Vibe</span>
+            <h1>Turn the course site into a sharper, bigger, and more transparent learning brand.</h1>
+            <p class="lead">
+              Python Wallah now feels less like a single landing page and more like a real
+              product ecosystem. Programs are clearer, the learning journey is easier to trust,
+              and every important detail is visible before checkout.
             </p>
 
             <div class="hero-actions">
-              <a class="solid-btn solid-btn-large" href="#python-courses">Explore Courses</a>
-              <a class="ghost-btn ghost-btn-light" href="dashboard.html">View Dashboard</a>
+              <a class="solid-btn solid-btn-large" href="courses.html">Explore Programs</a>
+              <a class="ghost-btn ghost-btn-dark" href="catalog.html">Browse Full Catalog</a>
             </div>
 
-            <div class="hero-metrics">
-              <article class="metric-card">
-                <strong>15K+</strong>
-                <span>learners building Python skills</span>
-              </article>
-              <article class="metric-card">
-                <strong>120+</strong>
-                <span>projects, tasks and guided labs</span>
-              </article>
-              <article class="metric-card">
-                <strong>4.8</strong>
-                <span>learner rating across programs</span>
-              </article>
+            <div class="pill-list">
+              <span>Live + Recorded paths</span>
+              <span>AI, ML and Data tracks</span>
+              <span>Project-first teaching</span>
+              <span>Visible pricing and support</span>
             </div>
           </div>
 
-          <div class="hero-showcase reveal-on-scroll">
-            <div class="showcase-card">
-              <div class="showcase-header">
-                <span class="eyebrow eyebrow-soft">Admissions Open</span>
-                <span class="showcase-badge">Live + Recorded</span>
+          <div class="hero-visual reveal-on-scroll">
+            <article class="hero-stage" data-tilt-card>
+              <div class="hero-stage-top">
+                <span class="eyebrow eyebrow-soft">Admissions Live</span>
+                <span class="hero-status">Built for clarity</span>
               </div>
 
-              <h2>Python that feels structured, practical, and premium.</h2>
-              <p class="showcase-text">
-                Everything important is now centered around the courses, the support system,
-                and the conversion flow. No filler sections, no awkward floating boxes.
-              </p>
-
-              <div class="showcase-courses">
-                <article class="mini-course">
-                  <div>
-                    <span class="mini-course-type">Recorded</span>
-                    <h3>Full Python Course</h3>
-                  </div>
-                  <div class="mini-course-price">
-                    <span class="mini-old-price">Rs. 35,000</span>
-                    <strong>Rs. 15,000</strong>
-                  </div>
-                </article>
-
-                <article class="mini-course">
-                  <div>
-                    <span class="mini-course-type live">Live</span>
-                    <h3>Full Python Cohort</h3>
-                  </div>
-                  <div class="mini-course-price">
-                    <span class="mini-old-price">Rs. 40,000</span>
-                    <strong>Rs. 17,000</strong>
-                  </div>
-                </article>
-              </div>
-
-              <div class="showcase-bottom">
-                <div class="showcase-points">
-                  <span>Live doubt solving</span>
-                  <span>Project-first practice</span>
-                  <span>Recorded backup access</span>
+              <div class="hero-stage-content">
+                <div class="hero-stage-copy">
+                  <h2>One clean place for discovery, trust, and action.</h2>
+                  <p>
+                    The strongest upgrade is not just prettier colors. It is structure:
+                    programs, experience, and transparency each get their own page so the site
+                    feels bigger and more premium.
+                  </p>
                 </div>
 
-                <div class="showcase-image-wrap">
-                  <img src="assets/images/hero-student.webp" alt="Atuls Python Wallah learner" />
+                <div class="hero-stage-shot">
+                  <div class="logo-sculpture">
+                    <span class="logo-sculpture-glow" aria-hidden="true"></span>
+                    <div class="logo-disc logo-disc-back" aria-hidden="true">
+                      <img src="assets/images/python-wallah-logo.png" alt="" />
+                    </div>
+                    <div class="logo-disc logo-disc-main">
+                      <img src="assets/images/python-wallah-logo.png" alt="Python Wallah logo" />
+                    </div>
+                    <div class="logo-chip logo-chip-one" aria-hidden="true">
+                      <img src="assets/images/python-wallah-logo.png" alt="" />
+                    </div>
+                    <div class="logo-chip logo-chip-two" aria-hidden="true">
+                      <img src="assets/images/python-wallah-logo.png" alt="" />
+                    </div>
+                    <div class="logo-chip logo-chip-three" aria-hidden="true">
+                      <img src="assets/images/python-wallah-logo.png" alt="" />
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+
+              <div class="hero-stage-panels">
+                <article class="mini-panel" data-tilt-card>
+                  <span class="mini-label">Recorded Track</span>
+                  <strong>Rs. 15,000</strong>
+                  <p>Flexible lessons, guided practice, lifetime revision access.</p>
+                </article>
+                <article class="mini-panel mini-panel-accent" data-tilt-card>
+                  <span class="mini-label">Live Cohort</span>
+                  <strong>Rs. 17,000</strong>
+                  <p>Mentor-led sessions, accountability, recordings, and doubt support.</p>
+                </article>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-courses" id="python-courses">
+      <section class="container stat-strip reveal-on-scroll" aria-label="Key platform highlights">
+        <article class="stat-card" data-tilt-card>
+          <span>Learning paths</span>
+          <strong>6 curated programs</strong>
+          <p>Python, analytics, AI, ML, and GenAI tracks built into one academy story.</p>
+        </article>
+        <article class="stat-card" data-tilt-card>
+          <span>Projects</span>
+          <strong>Real build focus</strong>
+          <p>Assignments, labs, and capstones that make Python practical.</p>
+        </article>
+        <article class="stat-card" data-tilt-card>
+          <span>Trust layer</span>
+          <strong>Fee visibility</strong>
+          <p>Pricing, support model, and what is included are shown upfront.</p>
+        </article>
+        <article class="stat-card" data-tilt-card>
+          <span>Product feel</span>
+          <strong>Multi-page system</strong>
+          <p>Discovery, checkout, and dashboard now feel connected.</p>
+        </article>
+      </section>
+
+      <section class="section-panel" id="python-courses">
         <div class="container">
           <div class="section-heading reveal-on-scroll">
-            <span class="eyebrow eyebrow-dark">Courses</span>
-            <h2>Two Python offers, clearly presented and worth clicking.</h2>
+            <span class="eyebrow eyebrow-dark">Programs Snapshot</span>
+            <h2>Two stronger offers, presented with the clarity they deserve.</h2>
             <p>
-              This section keeps your exact pricing request, but presents the offers in a
-              tighter and much more premium way.
+              Instead of hiding everything inside one long page, the site now introduces the
+              programs with cleaner cards, direct outcomes, and course-specific paths.
             </p>
           </div>
 
-          <div class="course-grid">
-            <article class="course-card course-card-featured reveal-on-scroll">
-              <div class="course-card-top">
-                <span class="course-pill">Recorded Batch</span>
-                <span class="discount-pill">Save 57%</span>
+          <div class="card-grid card-grid-two">
+            <article class="feature-card reveal-on-scroll" data-tilt-card>
+              <div class="card-topline">
+                <span class="section-pill">Recorded Program</span>
+                <span class="section-pill section-pill-muted">57% off</span>
               </div>
-
               <h3>Recorded Python Full Course</h3>
-              <p class="course-summary">
-                A complete self-paced Python journey for learners who want flexibility,
-                strong structure, and solid revision support.
+              <p>
+                Built for learners who want a polished self-paced path, replayable lessons,
+                strong revision support, and structured project practice.
               </p>
-
-              <ul class="course-points">
-                <li>Python basics to advanced logic, functions, data structures and clean coding flow.</li>
-                <li>OOP, files, modules, APIs, debugging and practical Python usage beyond tutorials.</li>
-                <li>Mini projects, guided assignments, downloadable notes and interview revision support.</li>
+              <ul class="feature-list">
+                <li>Python fundamentals to advanced problem solving and real coding flow.</li>
+                <li>Files, modules, APIs, debugging, OOP, mini projects, and revision assets.</li>
+                <li>Lifetime access with guided progression instead of scattered tutorials.</li>
               </ul>
-
-              <div class="course-price-row">
-                <span class="old-price">Rs. 35,000</span>
-                <strong class="new-price">Rs. 15,000</strong>
+              <div class="price-row">
+                <span>Rs. 35,000</span>
+                <strong>Rs. 15,000</strong>
               </div>
-
-              <div class="course-footer">
-                <button class="solid-btn enroll-btn" type="button" data-course="Recorded Python Full Course">
-                  Buy Now
+              <div class="card-actions">
+                <button
+                  class="solid-btn enroll-btn"
+                  type="button"
+                  data-course="Recorded Python Full Course"
+                >
+                  Join Recorded Track
                 </button>
-                <span class="course-meta">Lifetime access</span>
+                <a class="text-link" href="courses.html#compare">View Details</a>
               </div>
             </article>
 
-            <article class="course-card reveal-on-scroll">
-              <div class="course-card-top">
-                <span class="course-pill live-pill">Live Batch</span>
-                <span class="discount-pill">Save 58%</span>
+            <article class="feature-card feature-card-contrast reveal-on-scroll" data-tilt-card>
+              <div class="card-topline">
+                <span class="section-pill section-pill-live">Live Program</span>
+                <span class="section-pill section-pill-muted">58% off</span>
               </div>
-
               <h3>Live Python Full Course</h3>
-              <p class="course-summary">
-                A mentor-led Python cohort for learners who want accountability, direct help,
-                and faster progress through live teaching.
+              <p>
+                Designed for learners who want live teaching, guided discipline, fast doubt
+                solving, and a more accountable journey toward project-ready Python.
               </p>
-
-              <ul class="course-points">
-                <li>Live classes that take you from zero to advanced Python with stepwise clarity.</li>
-                <li>Assignments, reviews, mentor doubt solving, class recordings and live classroom energy.</li>
-                <li>Portfolio-ready projects, capstone guidance and stronger interview-facing outcomes.</li>
+              <ul class="feature-list">
+                <li>Mentor-led classes with assignments, recordings, and live coding energy.</li>
+                <li>Project reviews, direct help, and classroom rhythm that keeps momentum high.</li>
+                <li>Stronger support for learners who grow faster with structure and deadlines.</li>
               </ul>
-
-              <div class="course-price-row">
-                <span class="old-price">Rs. 40,000</span>
-                <strong class="new-price">Rs. 17,000</strong>
+              <div class="price-row">
+                <span>Rs. 40,000</span>
+                <strong>Rs. 17,000</strong>
               </div>
-
-              <div class="course-footer">
-                <button class="solid-btn enroll-btn" type="button" data-course="Live Python Full Course">
-                  Buy Now
+              <div class="card-actions">
+                <button
+                  class="solid-btn enroll-btn"
+                  type="button"
+                  data-course="Live Python Full Course"
+                >
+                  Reserve Live Cohort
                 </button>
-                <span class="course-meta">Live mentor support</span>
+                <a class="text-link" href="courses.html#live-cohort">See Live Format</a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-why" id="why-us">
+      <section class="section-panel section-panel-dark">
         <div class="container">
           <div class="section-heading reveal-on-scroll">
-            <span class="eyebrow eyebrow-dark">Why Us</span>
-            <h2>Built to feel sharper than a generic course landing page.</h2>
+            <span class="eyebrow eyebrow-soft">Learning Arc</span>
+            <h2>The new site explains the journey, not just the price.</h2>
             <p>
-              The value is clearer now: better teaching structure, cleaner conversion, and a
-              stronger visual system that fits the brand.
+              A premium education page should answer what learners are buying, how they will
+              move, and why the teaching flow is stronger than random tutorial hopping.
             </p>
           </div>
 
-          <div class="feature-grid">
-            <article class="feature-card reveal-on-scroll">
-              <span class="feature-index">01</span>
-              <h3>Mentor-led learning</h3>
-              <p>Live interaction, direct doubt solving and a stronger classroom feel for consistent progress.</p>
+          <div class="card-grid card-grid-three">
+            <article class="journey-card reveal-on-scroll" data-tilt-card>
+              <span class="journey-step">01</span>
+              <h3>Start with a clear map</h3>
+              <p>
+                Programs, curriculum direction, and course format differences are visible from
+                the first click.
+              </p>
             </article>
-
-            <article class="feature-card reveal-on-scroll">
-              <span class="feature-index">02</span>
-              <h3>Project-focused execution</h3>
-              <p>Not just syntax. Build scripts, backend pieces, and portfolio-ready Python work.</p>
+            <article class="journey-card reveal-on-scroll" data-tilt-card>
+              <span class="journey-step">02</span>
+              <h3>Build through projects</h3>
+              <p>
+                Lessons are connected to worksheets, mini builds, and milestone-based practice.
+              </p>
             </article>
-
-            <article class="feature-card reveal-on-scroll">
-              <span class="feature-index">03</span>
-              <h3>Cleaner learning path</h3>
-              <p>Better structure, less clutter and clearer next steps from course discovery to payment.</p>
+            <article class="journey-card reveal-on-scroll" data-tilt-card>
+              <span class="journey-step">03</span>
+              <h3>Move into a product flow</h3>
+              <p>
+                Enrollment, payment, and the dashboard sit inside a more believable learner
+                journey instead of feeling disconnected.
+              </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-proof" id="reviews">
-        <div class="container proof-grid">
-          <div class="testimonial-panel reveal-on-scroll">
-            <span class="eyebrow eyebrow-dark">Reviews</span>
-            <h2>Learners should feel the difference quickly.</h2>
-
-            <div class="testimonial-stage">
-              <article class="testimonial-card is-active">
-                <p class="testimonial-text">
-                  Atuls Python Wallah made coding feel far less messy for me. The sequence made
-                  sense, the projects felt useful, and I finally stopped collecting half-finished courses.
-                </p>
-                <div class="testimonial-meta">
-                  <strong>Ayush Verma</strong>
-                  <span>Recorded Course Learner</span>
-                </div>
-              </article>
-
-              <article class="testimonial-card">
-                <p class="testimonial-text">
-                  The live cohort helped because I could actually ask questions and keep pace.
-                  That accountability changed how I learned compared to random tutorials.
-                </p>
-                <div class="testimonial-meta">
-                  <strong>Mehak Sharma</strong>
-                  <span>Live Batch Learner</span>
-                </div>
-              </article>
-
-              <article class="testimonial-card">
-                <p class="testimonial-text">
-                  The strongest part was the mix of teaching and project work. It felt like a
-                  real learning product instead of a video dump with a fancy title.
-                </p>
-                <div class="testimonial-meta">
-                  <strong>Rohit Nair</strong>
-                  <span>Python Project Builder</span>
-                </div>
-              </article>
-            </div>
-
-            <div class="testimonial-controls">
-              <button class="ghost-btn" id="testimonial-prev" type="button" aria-label="Previous testimonial">
-                Prev
-              </button>
-              <div class="slider-dots" aria-hidden="true">
-                <span class="dot is-active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-              </div>
-              <button class="ghost-btn" id="testimonial-next" type="button" aria-label="Next testimonial">
-                Next
-              </button>
-            </div>
+      <section class="section-panel">
+        <div class="container">
+          <div class="section-heading reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Expanded Catalog</span>
+            <h2>Python Wallah now feels like a fuller academy with AI, data, and ML tracks too.</h2>
+            <p>
+              The website now explains not only the core Python offers, but also the larger
+              course ecosystem around analytics, machine learning, and GenAI product building.
+            </p>
           </div>
 
-          <aside class="proof-panel reveal-on-scroll">
-            <span class="eyebrow eyebrow-soft">What You Get</span>
-            <h3>A clearer reason to trust the page.</h3>
+          <div class="card-grid card-grid-three">
+            <article class="feature-card reveal-on-scroll" data-tilt-card>
+              <span class="section-pill">AI &amp; ML</span>
+              <h3>AI &amp; ML Foundation Program</h3>
+              <p>Move from Python into datasets, supervised learning, evaluation, and AI thinking.</p>
+            </article>
+            <article class="feature-card reveal-on-scroll" data-tilt-card>
+              <span class="section-pill">Analytics</span>
+              <h3>Data Analytics with Python</h3>
+              <p>Learn reporting, dashboards, KPI thinking, and business-focused data storytelling.</p>
+            </article>
+            <article class="feature-card reveal-on-scroll" data-tilt-card>
+              <span class="section-pill">Generative AI</span>
+              <h3>Generative AI Product Builder</h3>
+              <p>Build AI workflows, copilots, prototypes, and product-ready AI feature ideas.</p>
+            </article>
+          </div>
 
-            <div class="proof-list">
-              <div class="proof-item">
-                <strong>Live + recorded flexibility</strong>
-                <span>Learn on schedule, then revise without friction.</span>
-              </div>
-              <div class="proof-item">
-                <strong>Assignments that matter</strong>
-                <span>Less filler, more practical coding work that builds confidence.</span>
-              </div>
-              <div class="proof-item">
-                <strong>Visible support system</strong>
-                <span>Doubt handling and mentor presence are part of the selling point now.</span>
-              </div>
-              <div class="proof-item">
-                <strong>Better product feel</strong>
-                <span>Cleaner layout, better balance and a much tighter first impression.</span>
-              </div>
-            </div>
-          </aside>
+          <div class="hero-actions reveal-on-scroll">
+            <a class="solid-btn" href="catalog.html">Open Full Catalog</a>
+            <a class="ghost-btn" href="courses.html">Compare Python Programs</a>
+          </div>
         </div>
       </section>
 
-      <section class="section section-app" id="app">
-        <div class="container app-shell reveal-on-scroll">
-          <div class="app-copy">
-            <span class="eyebrow eyebrow-dark">App</span>
-            <h2>Learn from anywhere without the page losing its polish.</h2>
+      <section class="section-panel">
+        <div class="container split-layout">
+          <div class="split-copy reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Trust Layer</span>
+            <h2>More transparency makes the whole brand feel stronger.</h2>
             <p>
-              Carry the same clean experience into the app with progress tracking, class
-              access, revision support and course continuity across devices.
+              When learners can inspect the admission flow, the support model, and what is
+              included before they pay, the design stops being cosmetic and starts building
+              confidence.
             </p>
 
-            <div class="app-points">
-              <span>Live and recorded classes</span>
-              <span>Progress and revision tracking</span>
-              <span>Projects, notes and support prompts</span>
+            <div class="check-grid">
+              <div>
+                <strong>Visible before checkout</strong>
+                <span>Program format, pricing, support, and learner journey.</span>
+              </div>
+              <div>
+                <strong>Separate transparency page</strong>
+                <span>Clearer promises, fee logic, and honest expectations.</span>
+              </div>
+              <div>
+                <strong>Cleaner decision making</strong>
+                <span>Recorded vs live choices now feel easier and more premium.</span>
+              </div>
             </div>
 
+            <div class="hero-actions">
+              <a class="solid-btn" href="transparency.html">Open Transparency Page</a>
+              <a class="ghost-btn" href="experience.html">See Learning Experience</a>
+            </div>
+          </div>
+
+          <div class="quote-stack reveal-on-scroll">
+            <article class="quote-card" data-tilt-card>
+              <p>
+                The new structure feels like a real learning platform now, not just a page with
+                a couple of buttons.
+              </p>
+              <strong>Design Direction</strong>
+              <span>Sharper hierarchy and stronger product confidence</span>
+            </article>
+            <article class="quote-card quote-card-highlight" data-tilt-card>
+              <p>
+                Transparency is part of the visual identity now. That is what makes the whole
+                site feel more mature.
+              </p>
+              <strong>User Trust Signal</strong>
+              <span>Clear fees, clear support, clear next steps</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-panel section-panel-app">
+        <div class="container split-layout split-layout-app">
+          <div class="split-copy reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Learning Hub</span>
+            <h2>The dashboard remains in the flow, now as part of a bigger product story.</h2>
+            <p>
+              The site no longer ends at the buy button. Learners can now move from marketing
+              pages into enrollment, QR payment, and a dashboard preview with better continuity.
+            </p>
+            <div class="pill-list pill-list-dark">
+              <span>Dashboard preview</span>
+              <span>Class schedule feel</span>
+              <span>Progress and resources</span>
+            </div>
             <div class="hero-actions">
               <a class="solid-btn" href="dashboard.html">Open Dashboard</a>
-              <a class="ghost-btn" href="#contact">Contact Team</a>
+              <a class="ghost-btn" href="catalog.html">Explore More Courses</a>
             </div>
           </div>
 
-          <div class="app-visual">
-            <div class="app-card">
-              <img src="assets/images/app-cta.png" alt="Atuls Python Wallah app visual" />
-              <div class="app-card-badge">Track lessons, continue live sessions, and revise faster.</div>
+          <div class="app-preview reveal-on-scroll">
+            <div class="app-preview-frame" data-tilt-card>
+              <div class="logo-dashboard-scene">
+                <div class="logo-dashboard-core">
+                  <img src="assets/images/python-wallah-logo.png" alt="Python Wallah logo preview" />
+                </div>
+                <div class="logo-dashboard-ring logo-dashboard-ring-one" aria-hidden="true"></div>
+                <div class="logo-dashboard-ring logo-dashboard-ring-two" aria-hidden="true"></div>
+                <div class="logo-dashboard-pill logo-dashboard-pill-one" aria-hidden="true">Live</div>
+                <div class="logo-dashboard-pill logo-dashboard-pill-two" aria-hidden="true">Projects</div>
+                <div class="logo-dashboard-pill logo-dashboard-pill-three" aria-hidden="true">Dashboard</div>
+              </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-panel final-cta-panel">
+        <div class="container final-cta reveal-on-scroll" data-tilt-card>
+          <div>
+            <span class="eyebrow eyebrow-dark">Ready To Push It Further</span>
+            <h2>Explore the full academy catalog, then move straight into enrollment.</h2>
+          </div>
+          <div class="final-cta-actions">
+            <a class="solid-btn solid-btn-large" href="catalog.html">Start With Catalog</a>
+            <a class="ghost-btn" href="enroll.html">Go To Enrollment</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer" id="contact">
-      <div class="container footer-inner">
+    <footer class="site-footer">
+      <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand brand-footer" href="#home">
+          <a class="brand" href="index.html">
             <span class="brand-mark" aria-hidden="true">
               <img src="assets/images/python-wallah-logo.png" alt="" />
             </span>
             <span class="brand-copy">
-              <strong>Atuls Python Wallah</strong>
-              <span>Python learning designed to feel practical</span>
+              <strong>Python Wallah</strong>
+              <span>Python learning with more clarity, confidence, and presence</span>
             </span>
           </a>
-
           <p>
-            Live cohorts, recorded depth, practical projects, and a cleaner product
-            experience from first click to checkout.
+            A stronger multi-page learning website with clearer programs, a visible admission
+            flow, and a more trustworthy student journey.
           </p>
         </div>
 
         <div class="footer-links">
           <div>
-            <h3>Courses</h3>
-            <a href="#python-courses">Recorded Python Full Course</a>
-            <a href="#python-courses">Live Python Full Course</a>
+            <h3>Explore</h3>
+            <a href="courses.html">Programs</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="ai-lab.html">AI Lab</a>
+            <a href="experience.html">Experience</a>
+            <a href="transparency.html">Transparency</a>
           </div>
-
           <div>
-            <h3>Platform</h3>
-            <a href="#why-us">Why Us</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#app">App</a>
+            <h3>Product</h3>
+            <a href="enroll.html">Enrollment</a>
+            <a href="payment.html">Payment</a>
+            <a href="dashboard.html">Dashboard</a>
           </div>
-
           <div>
             <h3>Contact</h3>
             <a href="tel:07290070560">07290070560</a>
-            <a class="footer-link-button" href="enroll.html">Open Enrollment</a>
+            <a href="mailto:hello@pythonwallah.com">hello@pythonwallah.com</a>
+            <a class="footer-link-button" href="enroll.html">Secure Your Seat</a>
           </div>
         </div>
       </div>
 
       <div class="container footer-bottom">
-        <p>&copy; <span id="year"></span> Atuls Python Wallah.</p>
-        <p>Built with HTML, CSS and JavaScript.</p>
+        <p>&copy; <span data-current-year></span> Python Wallah.</p>
+        <p>Multi-page static website built with HTML, CSS, and JavaScript.</p>
       </div>
     </footer>
-
   </body>
 </html>

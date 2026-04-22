@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Lab | Python Wallah</title>
+    <meta
+      name="description"
+      content="Use the Python Wallah AI Lab to generate notes, build quizzes, practice mock interviews, and explore the upgraded AI-powered study support experience."
+    />
+    <link rel="preconnect" href="https://static.pw.live" />
+    <link rel="stylesheet" href="https://static.pw.live/fonts/reddit/font.css" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/ai-lab.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script defer src="assets/js/platform-data.js"></script>
+    <script defer src="assets/js/script.js"></script>
+    <script defer src="assets/js/ai-lab.js"></script>
+    <script defer src="assets/js/ai-assistant.js"></script>
+  </head>
+  <body data-page="ai-lab">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Python Wallah home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/images/python-wallah-logo.png" alt="" />
+          </span>
+          <span class="brand-copy">
+            <strong>Python Wallah</strong>
+            <span>Notes, quizzes, interview prep, and AI support</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="index.html" data-page-link="home">Home</a>
+          <a href="courses.html" data-page-link="courses">Programs</a>
+          <a href="catalog.html" data-page-link="catalog">Catalog</a>
+          <a href="ai-lab.html" data-page-link="ai-lab">AI Lab</a>
+          <a href="experience.html" data-page-link="experience">Experience</a>
+          <a href="transparency.html" data-page-link="transparency">Transparency</a>
+          <a class="mobile-nav-link" href="dashboard.html">Dashboard</a>
+          <a class="mobile-nav-link mobile-nav-link-cta" href="enroll.html">Enroll Now</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="ghost-btn" href="dashboard.html">Dashboard</a>
+          <a class="solid-btn" href="enroll.html">Enroll Now</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-hero hero-secondary ai-lab-hero">
+        <div class="container hero-layout">
+          <div class="hero-copy reveal-on-scroll">
+            <span class="eyebrow">AI Lab</span>
+            <h1>Make the platform feel smarter with notes, quizzes, interviews, and guided AI help.</h1>
+            <p class="lead">
+              This lab turns the website into more than a brochure. Learners can generate
+              structured notes, practice with interactive quizzes, run a mock interview, and ask
+              for platform help from almost any page.
+            </p>
+            <div class="hero-actions">
+              <a class="solid-btn" href="#notes">Generate Notes</a>
+              <a class="ghost-btn ghost-btn-dark" href="#interview">Start Mock Interview</a>
+            </div>
+            <div class="pill-list">
+              <span>Gemini-ready backend route</span>
+              <span>Browser-safe integration</span>
+              <span>Quiz scoring built in</span>
+              <span>Floating site-wide assistant</span>
+            </div>
+          </div>
+
+          <div class="reveal-on-scroll">
+            <article class="lab-visual-card" data-tilt-card>
+              <div class="lab-visual-top">
+                <span class="eyebrow eyebrow-soft">Study Intelligence</span>
+                <span class="lab-status-pill">Powered for client demos</span>
+              </div>
+
+              <div class="lab-logo-stage" aria-hidden="true">
+                <div class="lab-logo-core">
+                  <img src="assets/images/python-wallah-logo.png" alt="" />
+                </div>
+              </div>
+
+              <div class="lab-visual-copy">
+                <h3>One lab. Four stronger outcomes.</h3>
+                <p>
+                  Build revision notes, generate quizzes, simulate interviews, and guide users
+                  across the site with a cleaner AI layer that matches the upgraded UI.
+                </p>
+              </div>
+
+              <div class="lab-capability-grid">
+                <article class="lab-capability">
+                  <strong>Notes</strong>
+                  <span>Condense lessons into crisp revision blocks.</span>
+                </article>
+                <article class="lab-capability">
+                  <strong>Quizzes</strong>
+                  <span>Turn modules into self-check practice instantly.</span>
+                </article>
+                <article class="lab-capability">
+                  <strong>Interview</strong>
+                  <span>Practice answer quality with AI feedback.</span>
+                </article>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ai-lab-section">
+        <div class="container tool-grid">
+          <article class="tool-panel reveal-on-scroll" id="notes">
+            <span class="eyebrow eyebrow-dark">Notes Generator</span>
+            <h2>Convert topics into structured, revision-friendly notes.</h2>
+            <p>
+              Use this for class revision, topic recap before quizzes, or fast preparation before
+              mock interviews and mentor sessions.
+            </p>
+
+            <form class="tool-form" id="notes-form">
+              <div class="input-grid">
+                <label class="field">
+                  <span>Course</span>
+                  <select id="notes-course" name="course_name"></select>
+                </label>
+                <label class="field">
+                  <span>Use case</span>
+                  <input type="text" value="Revision notes" readonly />
+                </label>
+              </div>
+
+              <label class="field prompt-field">
+                <span>Topic</span>
+                <textarea
+                  id="notes-topic"
+                  name="topic"
+                  placeholder="Example: File handling, modules, and API requests"
+                ></textarea>
+              </label>
+
+              <div class="tool-actions">
+                <button class="solid-btn" type="submit">Generate Notes</button>
+                <span class="assistant-badge" id="notes-status">Notes ready</span>
+              </div>
+            </form>
+
+            <div class="ai-result" id="notes-output">
+              <div class="result-placeholder">
+                Generate structured notes for your current module, revision block, or interview
+                prep topic.
+              </div>
+            </div>
+          </article>
+
+          <article class="tool-panel reveal-on-scroll" id="quiz">
+            <span class="eyebrow eyebrow-dark">Quiz Builder</span>
+            <h2>Create interactive practice quizzes from your current topic.</h2>
+            <p>
+              Good for quick self-testing after class, before live sessions, or right before a
+              project review when you want to check conceptual clarity.
+            </p>
+
+            <form class="tool-form" id="quiz-form">
+              <div class="input-grid">
+                <label class="field">
+                  <span>Course</span>
+                  <select id="quiz-course" name="course_name"></select>
+                </label>
+                <label class="field">
+                  <span>Difficulty</span>
+                  <select id="quiz-difficulty" name="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Question count</span>
+                  <select id="quiz-question-count" name="question_count">
+                    <option value="4">4 questions</option>
+                    <option value="5" selected>5 questions</option>
+                    <option value="6">6 questions</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Quiz type</span>
+                  <input type="text" value="Multiple choice" readonly />
+                </label>
+              </div>
+
+              <label class="field prompt-field">
+                <span>Topic</span>
+                <textarea
+                  id="quiz-topic"
+                  name="topic"
+                  placeholder="Example: Model evaluation and dataset workflows"
+                ></textarea>
+              </label>
+
+              <div class="tool-actions">
+                <button class="solid-btn" type="submit">Generate Quiz</button>
+                <span class="assistant-badge" id="quiz-status">Quiz ready</span>
+              </div>
+            </form>
+
+            <div class="ai-result" id="quiz-output">
+              <div class="result-placeholder">
+                Create an interactive topic quiz, submit it, and review instant explanations.
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="ai-lab-section" id="interview">
+        <div class="container interview-layout">
+          <article class="interview-panel reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Mock Interview</span>
+            <h2>Practice like a learner preparing for real placement or project conversations.</h2>
+            <p>
+              Start an interview with a target role and topic. The AI asks questions one by one,
+              reacts to your answer, and keeps the flow moving realistically.
+            </p>
+
+            <form class="interview-controls" id="interview-setup-form">
+              <div class="input-grid">
+                <label class="field">
+                  <span>Course</span>
+                  <select id="interview-course" name="course_name"></select>
+                </label>
+                <label class="field">
+                  <span>Target role</span>
+                  <input
+                    type="text"
+                    id="interview-role"
+                    name="role"
+                    value="Python developer"
+                    placeholder="Python developer, data analyst, ML intern"
+                  />
+                </label>
+              </div>
+
+              <label class="field wide-field">
+                <span>Interview focus</span>
+                <textarea
+                  id="interview-topic"
+                  name="topic"
+                  placeholder="Example: Prompt systems and AI workflow design"
+                ></textarea>
+              </label>
+
+              <div class="interview-actions">
+                <button class="solid-btn" type="submit">Start Interview</button>
+                <span class="assistant-badge" id="interview-status">Interview ready</span>
+              </div>
+            </form>
+
+            <div class="interview-thread" id="interview-thread">
+              <div class="thread-message is-assistant">
+                Start a mock interview and the AI will begin with a realistic question for your
+                selected role.
+              </div>
+            </div>
+
+            <form class="interview-answer-form" id="interview-answer-form" hidden>
+              <label class="field wide-field">
+                <span>Your answer</span>
+                <textarea
+                  id="interview-answer"
+                  name="answer"
+                  placeholder="Write your answer here and the interviewer will react with feedback plus the next question."
+                ></textarea>
+              </label>
+              <div class="interview-actions">
+                <button class="solid-btn" type="submit">Send Answer</button>
+                <button class="ghost-btn" type="button" id="reset-interview-btn">Reset Interview</button>
+              </div>
+            </form>
+          </article>
+
+          <aside class="interview-panel reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Why It Helps</span>
+            <h2>Turn the site into a real study environment.</h2>
+            <p>
+              These tools make the platform feel less static and more useful, especially for
+              learners who want support between classes and revision sessions.
+            </p>
+
+            <div class="interview-meta">
+              <article>
+                <strong>Site-wide chatbot</strong>
+                <span>
+                  A floating assistant now stays available across the website for course guidance,
+                  payment questions, and AI tool discovery.
+                </span>
+              </article>
+              <article>
+                <strong>Safer API integration</strong>
+                <span>
+                  The AI layer is designed to call a backend route instead of exposing a raw key
+                  in the frontend code.
+                </span>
+              </article>
+              <article>
+                <strong>Client-friendly demo mode</strong>
+                <span>
+                  If the backend is unavailable, the UI still falls back to graceful demo
+                  responses so the experience never looks broken.
+                </span>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="ai-lab-section">
+        <div class="container insight-grid">
+          <article class="insight-card reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Learning Flow</span>
+            <h3>Notes to quiz to interview</h3>
+            <p>
+              A student can now go from topic revision into self-testing, then into interview
+              practice without leaving the platform.
+            </p>
+          </article>
+          <article class="insight-card reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Professional Feel</span>
+            <h3>More than a landing page</h3>
+            <p>
+              This is the kind of extra layer that helps the site feel like a genuine product,
+              not just a brochure with an enroll button.
+            </p>
+          </article>
+          <article class="insight-card reveal-on-scroll">
+            <span class="eyebrow eyebrow-dark">Student Confidence</span>
+            <h3>Useful between sessions</h3>
+            <p>
+              Learners get something valuable even when they are not in a live class: recap,
+              practice, explanation, and preparation.
+            </p>
+          </article>
+          <article class="insight-card reveal-on-scroll" id="chatbot">
+            <span class="eyebrow eyebrow-dark">Floating Chatbot</span>
+            <h3>Help follows the learner everywhere</h3>
+            <p>
+              The site-wide assistant now supports questions around programs, payment clarity,
+              dashboard navigation, notes, quizzes, and AI Lab discovery from any page.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Python Wallah home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/images/python-wallah-logo.png" alt="" />
+            </span>
+            <span class="brand-copy">
+              <strong>Python Wallah</strong>
+              <span>Sharper programs, stronger trust, and AI-powered study support</span>
+            </span>
+          </a>
+          <p>
+            A more informative multi-page course website with premium UI, structured admissions,
+            dashboard continuity, and smart learning tools.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <span>Explore</span>
+            <a href="courses.html">Programs</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="ai-lab.html">AI Lab</a>
+          </div>
+          <div>
+            <span>Experience</span>
+            <a href="experience.html">Experience</a>
+            <a href="transparency.html">Transparency</a>
+            <a href="dashboard.html">Dashboard</a>
+          </div>
+          <div>
+            <span>Action</span>
+            <a href="enroll.html">Enroll</a>
+            <a href="payment.html">Payment</a>
+            <a class="footer-link-button" href="dashboard-resources.html">Open Resources</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; <span data-current-year></span> Python Wallah. AI lab experience for smarter learning.</p>
+        <p>AI-assisted notes, quizzes, interviews, and chatbot support.</p>
+      </div>
+    </footer>
+  </body>
+</html>

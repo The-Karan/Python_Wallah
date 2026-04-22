@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Wallah Dashboard | My Courses</title>
+    <meta
+      name="description"
+      content="Python Wallah student course view with enrolled program details, curriculum roadmap, syllabus blocks, and next-course recommendations."
+    />
+    <link rel="preconnect" href="https://static.pw.live" />
+    <link rel="stylesheet" href="https://static.pw.live/fonts/reddit/font.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <script defer src="assets/js/platform-data.js"></script>
+    <script defer src="assets/js/dashboard.js"></script>
+    <script defer src="assets/js/ai-assistant.js"></script>
+  </head>
+  <body data-dashboard-page="courses">
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <div class="container header-inner">
+          <a class="brand" href="index.html" aria-label="Python Wallah home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/images/python-wallah-logo.png" alt="" />
+            </span>
+            <span class="brand-copy">
+              <strong>Python Wallah</strong>
+              <span>Student workspace</span>
+            </span>
+          </a>
+
+          <nav class="dashboard-nav" aria-label="Dashboard navigation">
+            <a href="dashboard.html" data-dashboard-link="overview">Overview</a>
+            <a href="dashboard-courses.html" data-dashboard-link="courses">My Courses</a>
+            <a href="dashboard-schedule.html" data-dashboard-link="schedule">Schedule</a>
+            <a href="dashboard-resources.html" data-dashboard-link="resources">Resources</a>
+            <a href="dashboard-profile.html" data-dashboard-link="profile">Profile</a>
+          </nav>
+
+          <div class="header-actions">
+            <a class="ghost-btn" href="catalog.html">Catalog</a>
+            <a class="solid-btn" href="ai-lab.html">AI Lab</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <section class="hero-panel container">
+          <div class="hero-copy">
+            <span class="eyebrow">My Courses</span>
+            <h1>
+              Your enrolled path:
+              <span id="dashboard-user-name">Python Learner</span>
+            </h1>
+            <p>
+              This page is focused on curriculum, what you are enrolled in, where you are inside
+              the syllabus, and which next-track upgrades make sense after the current course.
+            </p>
+
+            <div class="hero-actions">
+              <a class="solid-btn" href="dashboard.html">Back to overview</a>
+              <a class="ghost-btn" href="catalog.html">Explore next-track programs</a>
+            </div>
+
+            <div class="hero-pills">
+              <span id="membership-badge">Course workspace</span>
+              <span id="course-pill">Primary course loading...</span>
+            </div>
+          </div>
+
+          <aside class="hero-profile-card">
+            <div class="profile-top">
+              <span class="avatar" id="dashboard-avatar"></span>
+              <div>
+                <strong id="profile-name">Python Learner</strong>
+                <span id="profile-email">student@pythonwallah.com</span>
+              </div>
+            </div>
+
+            <div class="profile-grid">
+              <div>
+                <span>Current course</span>
+                <strong id="profile-course-name">Recorded Python Full Course</strong>
+              </div>
+              <div>
+                <span>Teacher</span>
+                <strong id="profile-teacher-name">Atuls Patel</strong>
+              </div>
+              <div>
+                <span>Duration</span>
+                <strong id="profile-duration">16 weeks</strong>
+              </div>
+              <div>
+                <span>Level</span>
+                <strong id="profile-level">Beginner to intermediate</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="container dashboard-page-links" aria-label="Workspace sections">
+          <a class="page-link-card" href="dashboard.html"><strong>Overview</strong><span>Back to progress summary and quick actions.</span></a>
+          <a class="page-link-card is-active" href="dashboard-courses.html"><strong>My Courses</strong><span>Detailed course view, roadmap, modules, and next-track options.</span></a>
+          <a class="page-link-card" href="dashboard-schedule.html"><strong>Schedule</strong><span>Weekly class plan, mentor sessions, and live timing.</span></a>
+          <a class="page-link-card" href="dashboard-resources.html"><strong>Resources</strong><span>Notes, quizzes, interview tools, and downloads.</span></a>
+          <a class="page-link-card" href="dashboard-profile.html"><strong>Profile</strong><span>Learner details, billing, and account summary.</span></a>
+        </section>
+
+        <section class="container content-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow eyebrow-dark">Enrolled Program</span>
+                <h2 id="enrolled-course-name">Recorded Python Full Course</h2>
+              </div>
+              <a class="ghost-btn" href="enroll.html">Change or add course</a>
+            </div>
+
+            <p id="enrolled-course-copy">
+              A structured self-paced Python journey with guided projects, revision support, and practical milestones.
+            </p>
+
+            <div class="info-grid">
+              <div><span>Teacher</span><strong id="course-teacher">Atuls Patel</strong></div>
+              <div><span>Delivery</span><strong id="course-delivery">Recorded Batch</strong></div>
+              <div><span>Support</span><strong id="course-support">Assignment review</strong></div>
+              <div><span>Access</span><strong id="course-access">Lifetime access</strong></div>
+              <div><span>Duration</span><strong id="course-duration">16 weeks</strong></div>
+              <div><span>Level</span><strong id="course-level">Beginner to intermediate</strong></div>
+            </div>
+          </section>
+
+          <aside class="sidebar-stack">
+            <section class="panel">
+              <div class="panel-head compact">
+                <div>
+                  <span class="eyebrow eyebrow-dark">Current Outcome</span>
+                  <h2 id="course-outcome">Project-ready Python</h2>
+                </div>
+              </div>
+              <p>
+                Your current path is organized to move you from foundation work into a polished,
+                practical deliverable with stronger confidence and cleaner execution.
+              </p>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head compact">
+                <div>
+                  <span class="eyebrow eyebrow-dark">Suggested Next Path</span>
+                  <h2>After this course</h2>
+                </div>
+              </div>
+              <div class="milestone-list">
+                <article>
+                  <strong>AI &amp; ML Foundation Program</strong>
+                  <span>Best next step after Python for data and model-thinking foundations.</span>
+                </article>
+                <article>
+                  <strong>Machine Learning Engineer Track</strong>
+                  <span>Ideal if you want stronger technical depth and engineering-oriented ML work.</span>
+                </article>
+              </div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="container bottom-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow eyebrow-dark">Curriculum Roadmap</span>
+                <h2>What you study in sequence</h2>
+              </div>
+            </div>
+
+            <div class="curriculum-list" id="course-syllabus-list">
+              <article class="curriculum-item">
+                <strong>Python fundamentals and logic building</strong>
+                <span>Variables, loops, functions, and problem-solving basics.</span>
+              </article>
+              <article class="curriculum-item">
+                <strong>Modules, OOP, files, and APIs</strong>
+                <span>Move from syntax into practical Python structure and applied coding.</span>
+              </article>
+              <article class="curriculum-item">
+                <strong>Projects, revision, and portfolio delivery</strong>
+                <span>Capstone execution and stronger learner confidence.</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head compact">
+              <div>
+                <span class="eyebrow eyebrow-dark">Next Module</span>
+                <h2 id="next-module-name">File handling, modules, and API requests</h2>
+              </div>
+            </div>
+
+            <div class="milestone-list">
+              <article>
+                <strong id="current-project-name">Student result dashboard capstone</strong>
+                <span>The current project anchor that ties your learning together.</span>
+              </article>
+              <article>
+                <strong>AI study tools</strong>
+                <span>Generate quick notes and quiz yourself on this module inside the AI lab.</span>
+              </article>
+              <article>
+                <strong>Interview practice</strong>
+                <span>Use the mock interviewer after completing the capstone revision round.</span>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <div class="dashboard-toast" id="dashboard-toast" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

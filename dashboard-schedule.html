@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Wallah Dashboard | Schedule</title>
+    <meta
+      name="description"
+      content="Python Wallah student schedule with weekly classes, mentor sessions, assignment windows, and live learning reminders."
+    />
+    <link rel="preconnect" href="https://static.pw.live" />
+    <link rel="stylesheet" href="https://static.pw.live/fonts/reddit/font.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <script defer src="assets/js/platform-data.js"></script>
+    <script defer src="assets/js/dashboard.js"></script>
+    <script defer src="assets/js/ai-assistant.js"></script>
+  </head>
+  <body data-dashboard-page="schedule">
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <div class="container header-inner">
+          <a class="brand" href="index.html" aria-label="Python Wallah home">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="assets/images/python-wallah-logo.png" alt="" />
+            </span>
+            <span class="brand-copy">
+              <strong>Python Wallah</strong>
+              <span>Student workspace</span>
+            </span>
+          </a>
+
+          <nav class="dashboard-nav" aria-label="Dashboard navigation">
+            <a href="dashboard.html" data-dashboard-link="overview">Overview</a>
+            <a href="dashboard-courses.html" data-dashboard-link="courses">My Courses</a>
+            <a href="dashboard-schedule.html" data-dashboard-link="schedule">Schedule</a>
+            <a href="dashboard-resources.html" data-dashboard-link="resources">Resources</a>
+            <a href="dashboard-profile.html" data-dashboard-link="profile">Profile</a>
+          </nav>
+
+          <div class="header-actions">
+            <a class="ghost-btn" href="catalog.html">Catalog</a>
+            <a class="solid-btn" href="ai-lab.html">AI Lab</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <section class="hero-panel container">
+          <div class="hero-copy">
+            <span class="eyebrow">Schedule</span>
+            <h1>Plan classes, mentor sessions, and study windows with less confusion.</h1>
+            <p>
+              This page organizes the weekly learning rhythm so the student area feels more like
+              a proper course platform and less like a single static preview page.
+            </p>
+            <div class="hero-actions">
+              <a class="solid-btn" href="dashboard.html">Back to overview</a>
+              <a class="ghost-btn" href="ai-lab.html#quiz">Generate quiz from a topic</a>
+            </div>
+            <div class="hero-pills">
+              <span id="next-class-pill">Next class loading...</span>
+              <span id="course-pill">Primary course loading...</span>
+            </div>
+          </div>
+
+          <aside class="hero-profile-card">
+            <div class="profile-top">
+              <span class="avatar" id="dashboard-avatar"></span>
+              <div>
+                <strong id="profile-name">Python Learner</strong>
+                <span id="profile-email">student@pythonwallah.com</span>
+              </div>
+            </div>
+
+            <div class="profile-grid">
+              <div>
+                <span>Upcoming class</span>
+                <strong id="next-class-date">Saturday, 7:00 PM</strong>
+              </div>
+              <div>
+                <span>Topic</span>
+                <strong id="next-class-topic">Python OOP deep dive with guided practice.</strong>
+              </div>
+              <div>
+                <span>Teacher</span>
+                <strong id="profile-teacher-name">Atuls Patel</strong>
+              </div>
+              <div>
+                <span>Mode</span>
+                <strong id="profile-course-name">Recorded Python Full Course</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="container dashboard-page-links" aria-label="Workspace sections">
+          <a class="page-link-card" href="dashboard.html"><strong>Overview</strong><span>Progress summary and quick actions.</span></a>
+          <a class="page-link-card" href="dashboard-courses.html"><strong>My Courses</strong><span>Enrolled path and syllabus breakdown.</span></a>
+          <a class="page-link-card is-active" href="dashboard-schedule.html"><strong>Schedule</strong><span>Live timing, weekly rhythm, and mentor windows.</span></a>
+          <a class="page-link-card" href="dashboard-resources.html"><strong>Resources</strong><span>Study notes, quizzes, AI tools, and downloads.</span></a>
+          <a class="page-link-card" href="dashboard-profile.html"><strong>Profile</strong><span>Billing, account details, and support settings.</span></a>
+        </section>
+
+        <section class="container content-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow eyebrow-dark">Weekly Rhythm</span>
+                <h2>This week at a glance</h2>
+              </div>
+            </div>
+
+            <div class="schedule-board">
+              <article class="schedule-day">
+                <strong>Monday</strong>
+                <span>New module unlock</span>
+                <p>Fresh lessons, new worksheet, and the weekly study target.</p>
+              </article>
+              <article class="schedule-day">
+                <strong>Tuesday</strong>
+                <span>Practice window</span>
+                <p>Independent coding drills and revision checkpoints.</p>
+              </article>
+              <article class="schedule-day">
+                <strong>Wednesday</strong>
+                <span>Mentor review</span>
+                <p>Clarify doubts and review submissions in the support loop.</p>
+              </article>
+              <article class="schedule-day">
+                <strong>Thursday</strong>
+                <span>Project build</span>
+                <p>Move forward on the active project or capstone deliverable.</p>
+              </article>
+              <article class="schedule-day">
+                <strong>Friday</strong>
+                <span>Revision day</span>
+                <p>Open AI notes, solve quizzes, and revise key concept blocks.</p>
+              </article>
+              <article class="schedule-day">
+                <strong>Saturday</strong>
+                <span>Live class</span>
+                <p>Attend the mentor-led session and worksheet discussion.</p>
+              </article>
+            </div>
+          </section>
+
+          <aside class="sidebar-stack">
+            <section class="panel schedule-panel">
+              <div class="panel-head compact">
+                <div>
+                  <span class="eyebrow eyebrow-dark">Live Countdown</span>
+                  <h2>Upcoming session</h2>
+                </div>
+              </div>
+
+              <div class="session-card">
+                <strong id="schedule-badge">Live classroom timing</strong>
+                <p id="live-start-copy">Course starting from Monday onwards: --</p>
+                <div class="launch-timer" aria-label="Countdown to live batch start">
+                  <div class="timer-chip"><strong id="live-start-days">00</strong><span>Days</span></div>
+                  <div class="timer-chip"><strong id="live-start-hours">00</strong><span>Hours</span></div>
+                  <div class="timer-chip"><strong id="live-start-minutes">00</strong><span>Minutes</span></div>
+                  <div class="timer-chip"><strong id="live-start-seconds">00</strong><span>Seconds</span></div>
+                </div>
+                <div class="session-points">
+                  <span>Worksheet review</span>
+                  <span>Q&amp;A room</span>
+                  <span>Recording backup</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head compact">
+                <div>
+                  <span class="eyebrow eyebrow-dark">Need Help</span>
+                  <h2>Study support</h2>
+                </div>
+              </div>
+              <div class="milestone-list">
+                <article>
+                  <strong>Before class</strong>
+                  <span>Generate quick notes from the topic using the AI lab.</span>
+                </article>
+                <article>
+                  <strong>After class</strong>
+                  <span>Create a quiz to test the same topic immediately.</span>
+                </article>
+                <article>
+                  <strong>Weekend prep</strong>
+                  <span>Use the mock interviewer if the topic is project- or placement-oriented.</span>
+                </article>
+              </div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="container bottom-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow eyebrow-dark">Deadlines</span>
+                <h2>Upcoming academic tasks</h2>
+              </div>
+            </div>
+
+            <div class="curriculum-list">
+              <article class="curriculum-item">
+                <strong>Worksheet submission</strong>
+                <span>Due Wednesday, 8:30 PM for the active module review.</span>
+              </article>
+              <article class="curriculum-item">
+                <strong>Mini project checkpoint</strong>
+                <span>Due Friday, 6:00 PM before the next mentor review slot.</span>
+              </article>
+              <article class="curriculum-item">
+                <strong>Weekend quiz practice</strong>
+                <span>Recommended Saturday morning for stronger class readiness.</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head compact">
+              <div>
+                <span class="eyebrow eyebrow-dark">Mentor Windows</span>
+                <h2>Support availability</h2>
+              </div>
+            </div>
+
+            <div class="milestone-list">
+              <article>
+                <strong>Wednesday Q&amp;A</strong>
+                <span>6:30 PM to 7:30 PM mentor doubt session.</span>
+              </article>
+              <article>
+                <strong>Friday assignment desk</strong>
+                <span>5:00 PM to 6:00 PM review and submission clarifications.</span>
+              </article>
+              <article>
+                <strong>Saturday live room</strong>
+                <span>15 minutes before class start for join support and recap.</span>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <div class="dashboard-toast" id="dashboard-toast" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

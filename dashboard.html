@@ -3,177 +3,199 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atuls Python Wallah Dashboard | Learning Preview</title>
+    <title>Python Wallah Dashboard | Student Overview</title>
     <meta
       name="description"
-      content="Atuls Python Wallah learning dashboard preview with course progress, upcoming live sessions, payment follow-up, and student resources."
+      content="Python Wallah student overview with enrolled program details, next class information, progress insights, and course navigation."
     />
     <link rel="preconnect" href="https://static.pw.live" />
     <link rel="stylesheet" href="https://static.pw.live/fonts/reddit/font.css" />
     <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <script defer src="assets/js/platform-data.js"></script>
     <script defer src="assets/js/dashboard.js"></script>
+    <script defer src="assets/js/ai-assistant.js"></script>
   </head>
-  <body>
+  <body data-dashboard-page="overview">
     <div class="dashboard-shell">
       <header class="dashboard-header">
         <div class="container header-inner">
-          <a class="brand" href="index.html" aria-label="Atuls Python Wallah home">
+          <a class="brand" href="index.html" aria-label="Python Wallah home">
             <span class="brand-mark" aria-hidden="true">
               <img src="assets/images/python-wallah-logo.png" alt="" />
             </span>
             <span class="brand-copy">
-              <strong>Atuls Python Wallah</strong>
-              <span>Python Learning Hub</span>
+              <strong>Python Wallah</strong>
+              <span>Student workspace</span>
             </span>
           </a>
 
           <nav class="dashboard-nav" aria-label="Dashboard navigation">
-            <a href="#overview">Overview</a>
-            <a href="#journey">Journey</a>
-            <a href="#schedule">Schedule</a>
-            <a href="#profile">Profile</a>
+            <a href="dashboard.html" data-dashboard-link="overview">Overview</a>
+            <a href="dashboard-courses.html" data-dashboard-link="courses">My Courses</a>
+            <a href="dashboard-schedule.html" data-dashboard-link="schedule">Schedule</a>
+            <a href="dashboard-resources.html" data-dashboard-link="resources">Resources</a>
+            <a href="dashboard-profile.html" data-dashboard-link="profile">Profile</a>
           </nav>
 
           <div class="header-actions">
-            <a class="ghost-btn" href="index.html">Home</a>
-            <a class="solid-btn" href="enroll.html">Enroll Now</a>
+            <a class="ghost-btn" href="catalog.html">Catalog</a>
+            <a class="solid-btn" href="ai-lab.html">AI Lab</a>
           </div>
         </div>
       </header>
 
       <main class="dashboard-main">
-        <section class="hero-panel container" id="overview">
+        <section class="hero-panel container">
           <div class="hero-copy">
             <div class="hero-brand-strip" aria-hidden="true">
               <span class="hero-brand-icon">
                 <img src="assets/images/python-wallah-logo.png" alt="" />
               </span>
               <div class="hero-brand-copy">
-                <strong>Dashboard Preview</strong>
-                <span>Classes, recordings, payments, and batch updates in one clean view.</span>
+                <strong>Student Dashboard</strong>
+                <span>Multi-page workspace for classes, notes, quizzes, schedule, and billing.</span>
               </div>
             </div>
 
-            <span class="eyebrow">Learning Dashboard</span>
+            <span class="eyebrow">Overview</span>
             <h1>
               Welcome back,
               <span id="dashboard-user-name">Python Learner</span>
             </h1>
             <p id="welcome-copy">
-              Your classes, recordings, progress, and account details are all in one place now.
+              Your enrolled program, progress, upcoming live sessions, and resource links are all
+              organized here now in a more professional student workspace.
             </p>
 
             <div class="hero-actions">
-              <button class="solid-btn dashboard-action" type="button" data-action-label="Resume Python Functions">
-                Resume Learning
-              </button>
-              <button class="ghost-btn dashboard-action" type="button" data-action-label="Open latest class recordings">
-                Open Recordings
-              </button>
+              <a class="solid-btn" href="dashboard-courses.html">Open My Courses</a>
+              <a class="ghost-btn" href="dashboard-resources.html">Browse Resources</a>
             </div>
 
             <div class="hero-pills">
-              <span id="membership-badge">Static Preview</span>
+              <span id="membership-badge">Student Workspace</span>
               <span id="next-class-pill">Next class loading...</span>
+              <span id="course-pill">Primary course loading...</span>
             </div>
           </div>
 
           <aside class="hero-profile-card">
             <div class="profile-top">
-              <span class="avatar" id="dashboard-avatar">PW</span>
+              <span class="avatar" id="dashboard-avatar"></span>
               <div>
                 <strong id="profile-name">Python Learner</strong>
-                <span id="profile-email">student@atulspythonwallah.com</span>
+                <span id="profile-email">student@pythonwallah.com</span>
               </div>
             </div>
 
             <div class="profile-grid">
               <div>
-                <span>Registered mobile</span>
-                <strong id="profile-phone">Not added yet</strong>
+                <span>Enrolled program</span>
+                <strong id="profile-course-name">Recorded Python Full Course</strong>
               </div>
               <div>
-                <span>Program status</span>
-                <strong>Active</strong>
+                <span>Teacher</span>
+                <strong id="profile-teacher-name">Atuls Patel</strong>
               </div>
               <div>
                 <span>Current focus</span>
-                <strong id="current-focus">APIs & Projects</strong>
+                <strong id="current-focus">APIs &amp; Projects</strong>
               </div>
               <div>
-                <span>Batch access</span>
-                <strong id="batch-track">Recorded + Live</strong>
+                <span>Request ID</span>
+                <strong id="profile-request-id">APW-000000</strong>
               </div>
             </div>
           </aside>
+        </section>
+
+        <section class="container dashboard-page-links" aria-label="Workspace sections">
+          <a class="page-link-card is-active" href="dashboard.html">
+            <strong>Overview</strong>
+            <span>See progress, next class, milestones, and quick navigation.</span>
+          </a>
+          <a class="page-link-card" href="dashboard-courses.html">
+            <strong>My Courses</strong>
+            <span>Review enrolled program details, syllabus blocks, and advanced paths.</span>
+          </a>
+          <a class="page-link-card" href="dashboard-schedule.html">
+            <strong>Schedule</strong>
+            <span>Track live classes, mentor hours, practice windows, and weekly plan.</span>
+          </a>
+          <a class="page-link-card" href="dashboard-resources.html">
+            <strong>Resources</strong>
+            <span>Open notes, quizzes, AI tools, project briefs, and learning material.</span>
+          </a>
+          <a class="page-link-card" href="dashboard-profile.html">
+            <strong>Profile</strong>
+            <span>View learner profile, billing summary, enrollment details, and support.</span>
+          </a>
         </section>
 
         <section class="container stats-grid" aria-label="Learning stats">
           <article class="stat-card accent-blue">
             <span>Learning streak</span>
             <strong id="stat-streak">08 days</strong>
-            <p>Consistent momentum across lessons and live sessions.</p>
+            <p>Consistent study movement across lessons, notes, and revision blocks.</p>
           </article>
           <article class="stat-card accent-amber">
             <span>Lessons completed</span>
             <strong id="stat-lessons">24 / 60</strong>
-            <p>Progress across Python basics, OOP, files, and APIs.</p>
+            <p>Module progress tracked across the enrolled program.</p>
           </article>
           <article class="stat-card accent-emerald">
             <span>Live classes this week</span>
             <strong id="stat-live">03 sessions</strong>
-            <p>Mentor-led sessions lined up with doubt-solving support.</p>
+            <p>Mentor-led sessions available through the weekly schedule.</p>
           </article>
           <article class="stat-card accent-rose">
             <span>Project completion</span>
             <strong id="stat-projects">68%</strong>
-            <p>Capstone work is moving well and almost review-ready.</p>
+            <p>Hands-on project delivery and portfolio work are moving forward well.</p>
           </article>
         </section>
 
-        <section class="container content-grid" id="journey">
+        <section class="container content-grid">
           <div class="panel learning-panel">
             <div class="panel-head">
               <div>
-                <span class="eyebrow eyebrow-dark">Learning Journey</span>
-                <h2>Your current course path</h2>
+                <span class="eyebrow eyebrow-dark">Current Journey</span>
+                <h2>Your program progress</h2>
               </div>
-              <button class="ghost-btn dashboard-action" type="button" data-action-label="View detailed syllabus">
-                View Syllabus
-              </button>
+              <a class="ghost-btn" href="dashboard-courses.html">Detailed course view</a>
             </div>
 
             <div class="course-track">
               <article class="course-progress-card">
                 <div class="course-copy">
-                  <span class="course-type recorded">Recorded Core</span>
-                  <h3>Python Full Course</h3>
-                  <p>Structured recordings, assignment checkpoints, and revision support.</p>
+                  <span class="course-type recorded">Primary Track</span>
+                  <h3 id="primary-track-name">Recorded Python Full Course</h3>
+                  <p id="primary-track-copy">Structured modules, guided tasks, and practical project flow.</p>
                 </div>
                 <div class="progress-wrap">
                   <div class="progress-meta">
                     <span>Progress</span>
-                    <strong id="recorded-progress-text">57%</strong>
+                    <strong id="primary-progress-text">57%</strong>
                   </div>
                   <div class="progress-bar">
-                    <span id="recorded-progress-bar"></span>
+                    <span id="primary-progress-bar"></span>
                   </div>
                 </div>
               </article>
 
               <article class="course-progress-card">
                 <div class="course-copy">
-                  <span class="course-type live">Live Cohort</span>
-                  <h3>Python Mentor Track</h3>
-                  <p>Live batch access, coding reviews, and project-first classroom momentum.</p>
+                  <span class="course-type live">Next Growth Path</span>
+                  <h3 id="secondary-track-name">Machine Learning Engineer Track</h3>
+                  <p id="secondary-track-copy">A recommended next step after the current course foundation.</p>
                 </div>
                 <div class="progress-wrap">
                   <div class="progress-meta">
-                    <span>Progress</span>
-                    <strong id="live-progress-text">43%</strong>
+                    <span>Readiness</span>
+                    <strong id="secondary-progress-text">43%</strong>
                   </div>
                   <div class="progress-bar">
-                    <span id="live-progress-bar"></span>
+                    <span id="secondary-progress-bar"></span>
                   </div>
                 </div>
               </article>
@@ -181,38 +203,32 @@
 
             <div class="module-grid">
               <article class="module-card">
-                <span class="module-step">Now Playing</span>
-                <h3>Functions, loops, and clean Python flow</h3>
-                <p>Continue where you left off and finish the active coding task set.</p>
-                <button class="text-link dashboard-action" type="button" data-action-label="Resume active module">
-                  Resume module
-                </button>
+                <span class="module-step">Now Learning</span>
+                <h3 id="current-module-name">Functions, loops, and clean Python flow</h3>
+                <p>Continue the active module and finish the checkpoint task set.</p>
+                <a class="text-link" href="dashboard-courses.html">Resume module</a>
               </article>
               <article class="module-card">
                 <span class="module-step">Up Next</span>
-                <h3>File handling, modules, and API requests</h3>
-                <p>Unlock the next block after the current worksheet is submitted.</p>
-                <button class="text-link dashboard-action" type="button" data-action-label="Preview the next module">
-                  Preview next
-                </button>
+                <h3 id="next-module-name">File handling, modules, and API requests</h3>
+                <p>Unlock the next structured block after the current worksheet submission.</p>
+                <a class="text-link" href="dashboard-courses.html">Preview next</a>
               </article>
               <article class="module-card">
                 <span class="module-step">Project Lab</span>
-                <h3>Student result dashboard capstone</h3>
-                <p>Build a polished project with mentor review and deployment guidance.</p>
-                <button class="text-link dashboard-action" type="button" data-action-label="Open the project lab">
-                  Open project lab
-                </button>
+                <h3 id="current-project-name">Student result dashboard capstone</h3>
+                <p>Work on the active capstone and move toward mentor-reviewed delivery.</p>
+                <a class="text-link" href="dashboard-resources.html">Open project resources</a>
               </article>
             </div>
           </div>
 
-          <aside class="sidebar-stack" id="schedule">
+          <aside class="sidebar-stack">
             <section class="panel schedule-panel">
               <div class="panel-head compact">
                 <div>
                   <span class="eyebrow eyebrow-dark">Next Session</span>
-                  <h2>Upcoming live class</h2>
+                  <h2>Upcoming class</h2>
                 </div>
               </div>
 
@@ -245,9 +261,7 @@
                   <span>Recorded backup</span>
                   <span>Worksheet included</span>
                 </div>
-                <button class="solid-btn dashboard-action" type="button" data-action-label="Join the upcoming live class">
-                  Join Class
-                </button>
+                <a class="solid-btn" href="dashboard-schedule.html">Open schedule</a>
               </div>
             </section>
 
@@ -255,7 +269,7 @@
               <div class="panel-head compact">
                 <div>
                   <span class="eyebrow eyebrow-dark">Recent Activity</span>
-                  <h2>Latest progress</h2>
+                  <h2>Latest movement</h2>
                 </div>
               </div>
 
@@ -265,7 +279,7 @@
                   <span id="activity-one-time">Today</span>
                 </li>
                 <li>
-                  <strong>Recording unlocked</strong>
+                  <strong>AI study notes opened</strong>
                   <span id="activity-two-time">Yesterday</span>
                 </li>
                 <li>
@@ -277,43 +291,35 @@
           </aside>
         </section>
 
-        <section class="container bottom-grid" id="profile">
+        <section class="container bottom-grid">
           <section class="panel resources-panel">
             <div class="panel-head">
               <div>
-                <span class="eyebrow eyebrow-dark">Student Resources</span>
-                <h2>Everything you would expect inside the learning area</h2>
+                <span class="eyebrow eyebrow-dark">Quick Access</span>
+                <h2>Important learning spaces</h2>
               </div>
             </div>
 
             <div class="resource-grid">
               <article class="resource-card">
                 <h3>Class recordings</h3>
-                <p>Catch up on missed sessions and revisit the tricky parts anytime.</p>
-                <button class="text-link dashboard-action" type="button" data-action-label="Open your class recordings">
-                  Open recordings
-                </button>
+                <p>Continue missed sessions and revisit difficult modules in one place.</p>
+                <a class="text-link" href="dashboard-resources.html">Open recordings</a>
+              </article>
+              <article class="resource-card">
+                <h3>Notes and quizzes</h3>
+                <p>Generate notes and test yourself using the AI-powered study tools.</p>
+                <a class="text-link" href="ai-lab.html">Open AI lab</a>
               </article>
               <article class="resource-card">
                 <h3>Assignments</h3>
-                <p>Track pending tasks, submission deadlines, and mentor review status.</p>
-                <button class="text-link dashboard-action" type="button" data-action-label="Open your assignments">
-                  View assignments
-                </button>
+                <p>Track tasks, submissions, and practice reviews across the program.</p>
+                <a class="text-link" href="dashboard-resources.html">View assignments</a>
               </article>
               <article class="resource-card">
-                <h3>Notes & PDFs</h3>
-                <p>Download curated notes, project briefs, and quick revision sheets.</p>
-                <button class="text-link dashboard-action" type="button" data-action-label="Open notes and PDFs">
-                  Download notes
-                </button>
-              </article>
-              <article class="resource-card">
-                <h3>Support</h3>
-                <p>Reach the team for batch help, class issues, or account support.</p>
-                <button class="text-link dashboard-action" type="button" data-action-label="Open student support">
-                  Contact support
-                </button>
+                <h3>Interview practice</h3>
+                <p>Use the AI interview mode for mock questions, answers, and feedback.</p>
+                <a class="text-link" href="ai-lab.html#interview">Start interview lab</a>
               </article>
             </div>
           </section>

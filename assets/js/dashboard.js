@@ -1,37 +1,9 @@
-const CHECKOUT_KEY = "python_wallah_checkout";
-const FLASH_KEY = "python_wallah_flash";
-
+const PLATFORM = window.PYTHON_WALLAH_PLATFORM || {};
+const CHECKOUT_KEY = PLATFORM.CHECKOUT_KEY || "python_wallah_checkout";
+const FLASH_KEY = PLATFORM.FLASH_KEY || "python_wallah_flash";
+const COURSE_CATALOG = PLATFORM.COURSE_CATALOG || {};
 const dashboardToast = document.getElementById("dashboard-toast");
-const userNameNodes = document.querySelectorAll("#dashboard-user-name, #profile-name");
-const profileEmail = document.getElementById("profile-email");
-const profilePhone = document.getElementById("profile-phone");
-const avatarNode = document.getElementById("dashboard-avatar");
-const membershipBadge = document.getElementById("membership-badge");
-const nextClassPill = document.getElementById("next-class-pill");
-const nextClassDate = document.getElementById("next-class-date");
-const nextClassTopic = document.getElementById("next-class-topic");
-const liveStartCopy = document.getElementById("live-start-copy");
-const liveStartDays = document.getElementById("live-start-days");
-const liveStartHours = document.getElementById("live-start-hours");
-const liveStartMinutes = document.getElementById("live-start-minutes");
-const liveStartSeconds = document.getElementById("live-start-seconds");
-const currentFocus = document.getElementById("current-focus");
-const batchTrack = document.getElementById("batch-track");
-const statStreak = document.getElementById("stat-streak");
-const statLessons = document.getElementById("stat-lessons");
-const statLive = document.getElementById("stat-live");
-const statProjects = document.getElementById("stat-projects");
-const recordedProgressText = document.getElementById("recorded-progress-text");
-const liveProgressText = document.getElementById("live-progress-text");
-const recordedProgressBar = document.getElementById("recorded-progress-bar");
-const liveProgressBar = document.getElementById("live-progress-bar");
-const activityOneTime = document.getElementById("activity-one-time");
-const activityTwoTime = document.getElementById("activity-two-time");
-const activityThreeTime = document.getElementById("activity-three-time");
-const milestoneOne = document.getElementById("milestone-one");
-const milestoneTwo = document.getElementById("milestone-two");
-const milestoneThree = document.getElementById("milestone-three");
-const actionButtons = document.querySelectorAll(".dashboard-action");
+const dashboardPage = document.body.dataset.dashboardPage || "overview";
 
 let toastTimer;
 
@@ -48,13 +20,28 @@ function showToast(message) {
   }, 2600);
 }
 
-function wordsToInitials(value) {
-  return String(value || "")
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || "")
-    .join("") || "PW";
+function setText(id, value) {
+  const node = document.getElementById(id);
+  if (!node || value === undefined || value === null) {
+    return;
+  }
+
+  node.textContent = String(value);
+}
+
+function setNodesText(selector, value) {
+  document.querySelectorAll(selector).forEach((node) => {
+    node.textContent = value;
+  });
+}
+
+function setHtml(id, value) {
+  const node = document.getElementById(id);
+  if (!node || value === undefined || value === null) {
+    return;
+  }
+
+  node.innerHTML = value;
 }
 
 function readCheckout() {
@@ -66,53 +53,48 @@ function readCheckout() {
   }
 }
 
-function loadLearnerProfile() {
-  const checkout = readCheckout();
-  const courseName = checkout.courseName || "Recorded Python Full Course";
-
-  return {
-    name: checkout.fullName || "Python Learner",
-    email: checkout.email || "student@atulspythonwallah.com",
-    phone: checkout.phone || "",
-    courseName,
-    initials: wordsToInitials(checkout.fullName || "Python Learner"),
-    previewLabel:
-      courseName === "Live Python Full Course" ? "Live Batch Preview" : "Recorded Batch Preview",
-  };
-}
-
-function getSeedValue(text) {
-  return Array.from(String(text || "atulspythonwallah")).reduce(
-    (total, character) => total + character.charCodeAt(0),
-    0
+function getCourse(courseName) {
+  return (
+    COURSE_CATALOG[courseName] ||
+    COURSE_CATALOG["Recorded Python Full Course"] ||
+    {}
   );
 }
 
-function createSnapshot(user) {
-  const seed = getSeedValue(user.email || user.name);
-  const streak = 5 + (seed % 7);
-  const completedLessons = 18 + (seed % 21);
-  const totalLessons = 60;
-  const liveSessions = 2 + (seed % 3);
-  const projectPercent = 52 + (seed % 31);
-  const recordedPercent = 48 + (seed % 30);
-  const livePercent = 36 + (seed % 28);
-  const focusList = [
-    "Functions & logic building",
-    "File handling and modules",
-    "APIs & JSON workflows",
-    "OOP and clean project structure",
-  ];
+function createSnapshot(user, course) {
+  const seed = Array.from(String(user.email || user.name || "pythonwallah")).reduce(
+    (total, character) => total + character.charCodeAt(0),
+    0
+  );
+
+  const progressBoost = course.mode === "Live" || String(course.delivery || "").includes("Live") ? 6 : 0;
+  const projectBoost = String(course.category || "").includes("AI") ? 8 : 0;
 
   return {
-    streak,
-    completedLessons,
-    totalLessons,
-    liveSessions,
-    projectPercent,
-    recordedPercent,
-    livePercent,
-    focus: focusList[seed % focusList.length],
+    streak: 5 + (seed % 7),
+    completedLessons: 18 + (seed % 21),
+    totalLessons: 60,
+    liveSessions: 2 + (seed % 3),
+    projectPercent: 52 + (seed % 26) + projectBoost,
+    primaryPercent: 48 + (seed % 24) + progressBoost,
+    secondaryPercent: 34 + (seed % 28),
+  };
+}
+
+function getLearner() {
+  const checkout = readCheckout();
+  const courseName = checkout.courseName || "Recorded Python Full Course";
+  const course = getCourse(courseName);
+
+  return {
+    checkout,
+    course,
+    name: checkout.fullName || "Python Learner",
+    email: checkout.email || "student@pythonwallah.com",
+    phone: checkout.phone || "Not shared",
+    city: checkout.city || "Not shared",
+    preferredSchedule: checkout.preferredSchedule || "Flexible self-paced",
+    requestId: checkout.requestId || `APW-${Date.now().toString().slice(-6)}`,
   };
 }
 
@@ -134,7 +116,7 @@ function getUpcomingMondayStart() {
 
 function formatUpcomingClass() {
   const nextClass = getUpcomingMondayStart();
-  const dateLabel = new Intl.DateTimeFormat("en-IN", {
+  const label = new Intl.DateTimeFormat("en-IN", {
     weekday: "long",
     day: "numeric",
     month: "short",
@@ -143,8 +125,8 @@ function formatUpcomingClass() {
   }).format(nextClass);
 
   return {
-    shortLabel: `Live batch starts: ${dateLabel}`,
-    fullLabel: dateLabel,
+    shortLabel: `Next live session: ${label}`,
+    fullLabel: label,
   };
 }
 
@@ -152,141 +134,157 @@ function padTimeUnit(value) {
   return String(value).padStart(2, "0");
 }
 
-function renderLiveStartCountdown() {
-  const now = new Date();
+function renderCountdown() {
   const liveStart = getUpcomingMondayStart();
-  const difference = Math.max(0, liveStart.getTime() - now.getTime());
+  const difference = Math.max(0, liveStart.getTime() - Date.now());
   const totalSeconds = Math.floor(difference / 1000);
   const days = Math.floor(totalSeconds / 86400);
   const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
 
-  if (liveStartDays) {
-    liveStartDays.textContent = padTimeUnit(days);
+  setText("live-start-days", padTimeUnit(days));
+  setText("live-start-hours", padTimeUnit(hours));
+  setText("live-start-minutes", padTimeUnit(minutes));
+  setText("live-start-seconds", padTimeUnit(seconds));
+  setText(
+    "live-start-copy",
+    `Course starting from Monday onwards: ${formatUpcomingClass().fullLabel}`
+  );
+}
+
+function getSecondaryTrack(courseName) {
+  if (courseName === "Recorded Python Full Course") {
+    return getCourse("AI & ML Foundation Program");
   }
 
-  if (liveStartHours) {
-    liveStartHours.textContent = padTimeUnit(hours);
+  if (courseName === "Live Python Full Course") {
+    return getCourse("Machine Learning Engineer Track");
   }
 
-  if (liveStartMinutes) {
-    liveStartMinutes.textContent = padTimeUnit(minutes);
+  if (courseName === "AI & ML Foundation Program") {
+    return getCourse("Machine Learning Engineer Track");
   }
 
-  if (liveStartSeconds) {
-    liveStartSeconds.textContent = padTimeUnit(seconds);
+  if (courseName === "Data Analytics with Python") {
+    return getCourse("Generative AI Product Builder");
   }
 
-  if (liveStartCopy) {
-    liveStartCopy.textContent = `Course starting from Monday onwards: ${formatUpcomingClass().fullLabel}`;
+  return getCourse("Live Python Full Course");
+}
+
+function setAvatarImage() {
+  document.querySelectorAll(".avatar").forEach((avatar) => {
+    avatar.innerHTML = '<img src="assets/images/python-wallah-logo.png" alt="Python Wallah logo" />';
+  });
+}
+
+function setActiveDashboardNav() {
+  document.querySelectorAll("[data-dashboard-link]").forEach((link) => {
+    const isActive = link.dataset.dashboardLink === dashboardPage;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+function renderSharedDetails(learner) {
+  const { course, name, email, phone, city, preferredSchedule, requestId } = learner;
+  const nextClass = formatUpcomingClass();
+
+  setNodesText("#dashboard-user-name, #profile-name, #profile-summary-name", name);
+  setText("profile-email", email);
+  setText("profile-summary-email", email);
+  setText("profile-phone", phone || "Not added yet");
+  setText("profile-summary-phone", phone);
+  setText("profile-summary-city", city);
+  setText("profile-summary-schedule", preferredSchedule);
+  setText("profile-course-name", learner.courseName || course.name || learner.checkout.courseName || "");
+  setText("profile-teacher-name", course.teacher || "Atuls Patel");
+  setText("profile-request-id", requestId);
+  setText("profile-duration", course.duration || "16 weeks");
+  setText("profile-level", course.level || "Beginner to intermediate");
+  setText("profile-support-name", course.support || "Mentor support");
+  setText("membership-badge", `${course.category || "Student"} Workspace`);
+  setText("course-pill", `${course.category || "Program"} • ${course.mode || course.delivery || "Access live"}`);
+  setText("next-class-pill", nextClass.shortLabel);
+  setText("next-class-date", nextClass.fullLabel);
+  setText(
+    "next-class-topic",
+    `${course.teacher || "Atuls Patel"} will guide the next session with structured revision and hands-on practice.`
+  );
+  setText("current-focus", course.dashboardFocus || "Project execution");
+  setText("current-project-name", course.projectTitle || "Capstone project");
+  setText("course-teacher", course.teacher || "Atuls Patel");
+  setText("course-delivery", course.delivery || "Recorded Batch");
+  setText("course-support", course.support || "Assignment review");
+  setText("course-access", course.access || "Lifetime access");
+  setText("course-duration", course.duration || "16 weeks");
+  setText("course-level", course.level || "Beginner to intermediate");
+  setText("course-outcome", course.outcome || "Project-ready Python");
+  setText("enrolled-course-name", learner.checkout.courseName || "Recorded Python Full Course");
+  setText("enrolled-course-copy", course.copy || "");
+  setText("billing-course-name", learner.checkout.courseName || "Recorded Python Full Course");
+  setText("billing-course-price", course.price || "Rs. 15,000");
+  setText("billing-request-id", requestId);
+
+  if (document.getElementById("course-syllabus-list")) {
+    setHtml(
+      "course-syllabus-list",
+      (course.syllabus || [])
+        .map(
+          (item) => `
+            <article class="curriculum-item">
+              <strong>${item.split(",")[0]}</strong>
+              <span>${item}</span>
+            </article>
+          `
+        )
+        .join("")
+    );
   }
 }
 
-function renderUser(user) {
-  const snapshot = createSnapshot(user);
-  const nextClass = formatUpcomingClass();
+function renderOverview(learner) {
+  const course = learner.course;
+  const secondaryTrack = getSecondaryTrack(learner.checkout.courseName || "Recorded Python Full Course");
+  const snapshot = createSnapshot(learner, course);
 
-  userNameNodes.forEach((node) => {
-    node.textContent = user.name;
-  });
+  setText("stat-streak", `${padTimeUnit(snapshot.streak)} days`);
+  setText("stat-lessons", `${snapshot.completedLessons} / ${snapshot.totalLessons}`);
+  setText("stat-live", `${padTimeUnit(snapshot.liveSessions)} sessions`);
+  setText("stat-projects", `${snapshot.projectPercent}%`);
+  setText("primary-track-name", learner.checkout.courseName || "Recorded Python Full Course");
+  setText("primary-track-copy", course.detail || course.copy || "");
+  setText("primary-progress-text", `${snapshot.primaryPercent}%`);
+  setText("secondary-track-name", Object.keys(COURSE_CATALOG).find((name) => COURSE_CATALOG[name] === secondaryTrack) || "Live Python Full Course");
+  setText("secondary-track-copy", secondaryTrack.copy || "");
+  setText("secondary-progress-text", `${snapshot.secondaryPercent}%`);
+  setText("current-module-name", course.dashboardFocus || "Functions and logic building");
+  setText("next-module-name", course.nextModule || "File handling, modules, and API requests");
+  setText("milestone-one", `${learner.name.split(" ")[0]}'s foundation milestone complete`);
+  setText("milestone-two", `${course.dashboardFocus || "Project"} track active`);
+  setText("milestone-three", `${course.projectTitle || "Capstone"} review pending`);
+  setText("activity-one-time", "Today, 6:40 PM");
+  setText("activity-two-time", "Yesterday, 8:15 PM");
+  setText("activity-three-time", "2 days ago, 5:00 PM");
 
-  if (profileEmail) {
-    profileEmail.textContent = user.email;
-  }
+  const primaryBar = document.getElementById("primary-progress-bar");
+  const secondaryBar = document.getElementById("secondary-progress-bar");
 
-  if (profilePhone) {
-    profilePhone.textContent = user.phone || "Not added yet";
-  }
-
-  if (avatarNode) {
-    avatarNode.textContent = user.initials;
-  }
-
-  if (membershipBadge) {
-    membershipBadge.textContent = user.previewLabel;
-  }
-
-  if (nextClassPill) {
-    nextClassPill.textContent = nextClass.shortLabel;
-  }
-
-  if (nextClassDate) {
-    nextClassDate.textContent = nextClass.fullLabel;
-  }
-
-  if (nextClassTopic) {
-    nextClassTopic.textContent =
-      "Course onboarding, Python setup, and the first live mentor-led session start here.";
-  }
-
-  if (currentFocus) {
-    currentFocus.textContent = snapshot.focus;
-  }
-
-  if (batchTrack) {
-    batchTrack.textContent =
-      user.courseName === "Live Python Full Course" ? "Live Cohort Track" : "Recorded Track";
-  }
-
-  if (statStreak) {
-    statStreak.textContent = `${padTimeUnit(snapshot.streak)} days`;
-  }
-
-  if (statLessons) {
-    statLessons.textContent = `${snapshot.completedLessons} / ${snapshot.totalLessons}`;
-  }
-
-  if (statLive) {
-    statLive.textContent = `${padTimeUnit(snapshot.liveSessions)} sessions`;
-  }
-
-  if (statProjects) {
-    statProjects.textContent = `${snapshot.projectPercent}%`;
-  }
-
-  if (recordedProgressText) {
-    recordedProgressText.textContent = `${snapshot.recordedPercent}%`;
-  }
-
-  if (liveProgressText) {
-    liveProgressText.textContent = `${snapshot.livePercent}%`;
-  }
-
-  if (recordedProgressBar) {
+  if (primaryBar) {
     window.requestAnimationFrame(() => {
-      recordedProgressBar.style.width = `${snapshot.recordedPercent}%`;
+      primaryBar.style.width = `${snapshot.primaryPercent}%`;
     });
   }
 
-  if (liveProgressBar) {
+  if (secondaryBar) {
     window.requestAnimationFrame(() => {
-      liveProgressBar.style.width = `${snapshot.livePercent}%`;
+      secondaryBar.style.width = `${snapshot.secondaryPercent}%`;
     });
-  }
-
-  if (activityOneTime) {
-    activityOneTime.textContent = "Today, 6:40 PM";
-  }
-
-  if (activityTwoTime) {
-    activityTwoTime.textContent = "Yesterday, 8:15 PM";
-  }
-
-  if (activityThreeTime) {
-    activityThreeTime.textContent = "2 days ago, 5:00 PM";
-  }
-
-  if (milestoneOne) {
-    milestoneOne.textContent = `${user.name.split(" ")[0]}'s Python basics finished`;
-  }
-
-  if (milestoneTwo) {
-    milestoneTwo.textContent = `${snapshot.focus} track active`;
-  }
-
-  if (milestoneThree) {
-    milestoneThree.textContent = "Project review unlock close";
   }
 }
 
@@ -304,14 +302,13 @@ function consumeFlashMessage() {
   }
 }
 
-const learnerProfile = loadLearnerProfile();
-renderUser(learnerProfile);
-renderLiveStartCountdown();
-window.setInterval(renderLiveStartCountdown, 1000);
-consumeFlashMessage();
+const learner = getLearner();
+learner.courseName = learner.checkout.courseName || "Recorded Python Full Course";
 
-actionButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    showToast(`${button.dataset.actionLabel} would open in the full product flow.`);
-  });
-});
+setAvatarImage();
+setActiveDashboardNav();
+renderSharedDetails(learner);
+renderOverview(learner);
+renderCountdown();
+window.setInterval(renderCountdown, 1000);
+consumeFlashMessage();

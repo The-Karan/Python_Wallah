@@ -10,6 +10,42 @@
       "destination": "/dashboard.html"
     },
     {
+      "source": "/dashboard/courses",
+      "destination": "/dashboard-courses.html"
+    },
+    {
+      "source": "/dashboard/schedule",
+      "destination": "/dashboard-schedule.html"
+    },
+    {
+      "source": "/dashboard/resources",
+      "destination": "/dashboard-resources.html"
+    },
+    {
+      "source": "/dashboard/profile",
+      "destination": "/dashboard-profile.html"
+    },
+    {
+      "source": "/courses",
+      "destination": "/courses.html"
+    },
+    {
+      "source": "/catalog",
+      "destination": "/catalog.html"
+    },
+    {
+      "source": "/experience",
+      "destination": "/experience.html"
+    },
+    {
+      "source": "/transparency",
+      "destination": "/transparency.html"
+    },
+    {
+      "source": "/ai-lab",
+      "destination": "/ai-lab.html"
+    },
+    {
       "source": "/enroll",
       "destination": "/enroll.html"
     },

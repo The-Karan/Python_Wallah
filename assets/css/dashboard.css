@@ -1,5 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap");
+
 :root {
   --bg: #f4f7ff;
+  --bg-top: #fbfcff;
   --surface: rgba(255, 255, 255, 0.92);
   --surface-strong: #ffffff;
   --surface-dark: #0f203e;
@@ -12,12 +15,41 @@
   --amber-soft: rgba(244, 182, 47, 0.18);
   --emerald: #119a72;
   --rose: #d4557f;
+  --header-bg: rgba(255, 255, 255, 0.84);
+  --header-line: rgba(18, 36, 68, 0.08);
+  --brand-shell: linear-gradient(180deg, #ffffff, #f6f9ff);
+  --ghost-bg: rgba(255, 255, 255, 0.84);
+  --ghost-line: rgba(18, 36, 68, 0.12);
   --shadow-lg: 0 28px 72px rgba(15, 32, 62, 0.16);
   --shadow-md: 0 16px 34px rgba(15, 32, 62, 0.1);
   --radius-xl: 32px;
   --radius-lg: 24px;
   --radius-md: 18px;
-  --container: min(1180px, calc(100% - 32px));
+  --container: min(1180px, calc(100% - 16px));
+}
+
+html[data-theme="dark"] {
+  --bg: #08111f;
+  --bg-top: #0b1424;
+  --surface: rgba(15, 26, 44, 0.92);
+  --surface-strong: #111d31;
+  --surface-dark: #07111f;
+  --text: #eef4ff;
+  --muted: #aab8cc;
+  --line: rgba(188, 210, 243, 0.14);
+  --primary: #79a8ff;
+  --primary-soft: rgba(121, 168, 255, 0.18);
+  --amber: #f1be68;
+  --amber-soft: rgba(241, 190, 104, 0.18);
+  --emerald: #52c9a2;
+  --rose: #f08fae;
+  --header-bg: rgba(8, 17, 31, 0.84);
+  --header-line: rgba(188, 210, 243, 0.12);
+  --brand-shell: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  --ghost-bg: rgba(255, 255, 255, 0.04);
+  --ghost-line: rgba(188, 210, 243, 0.14);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 16px 34px rgba(0, 0, 0, 0.24);
 }
 
 * {
@@ -30,12 +62,15 @@ html {
 
 body {
   margin: 0;
-  font-family: "Reddit Sans", "Segoe UI", sans-serif;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
   color: var(--text);
   background:
     radial-gradient(circle at top left, rgba(36, 88, 230, 0.14), transparent 28%),
     radial-gradient(circle at top right, rgba(244, 182, 47, 0.18), transparent 24%),
-    linear-gradient(180deg, #fbfcff 0%, #f2f6ff 100%);
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
 }
 
 body::before {
@@ -55,6 +90,12 @@ a {
   text-decoration: none;
 }
 
+section[id],
+article[id],
+div[id] {
+  scroll-margin-top: 110px;
+}
+
 button {
   font: inherit;
 }
@@ -62,6 +103,10 @@ button {
 .container {
   width: var(--container);
   margin: 0 auto;
+}
+
+.dashboard-header .container {
+  width: min(84%, 1320px);
 }
 
 .dashboard-shell {
@@ -73,9 +118,10 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.84);
+  background: var(--header-bg);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(18, 36, 68, 0.08);
+  border-bottom: 1px solid var(--header-line);
+  box-shadow: 0 16px 34px rgba(15, 32, 62, 0.08);
 }
 
 .header-inner,
@@ -111,13 +157,13 @@ button {
   justify-content: center;
   border-radius: 999px;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff, #f6f9ff);
+  background: var(--brand-shell);
   box-shadow: 0 14px 30px rgba(15, 32, 62, 0.14);
 }
 
 .brand-mark img {
-  width: calc(100% - 10px);
-  height: calc(100% - 10px);
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
   object-fit: contain;
 }
 
@@ -127,7 +173,9 @@ button {
 }
 
 .brand-copy strong {
-  font-size: 1.04rem;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .brand-copy span {
@@ -139,10 +187,12 @@ button {
 .dashboard-nav {
   gap: 24px;
   font-weight: 700;
+  flex-wrap: wrap;
 }
 
 .dashboard-nav a {
   position: relative;
+  white-space: nowrap;
 }
 
 .dashboard-nav a::after {
@@ -161,6 +211,10 @@ button {
   transform: scaleX(1);
 }
 
+.dashboard-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
 .header-actions {
   gap: 12px;
 }
@@ -170,11 +224,21 @@ button {
 .text-link {
   border: 0;
   cursor: pointer;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
   transition:
     transform 0.22s ease,
     box-shadow 0.22s ease,
     background 0.22s ease,
     color 0.22s ease;
+}
+
+.solid-btn:focus-visible,
+.ghost-btn:focus-visible,
+.text-link:focus-visible,
+.dashboard-nav a:focus-visible,
+.page-link-card:focus-visible {
+  outline: 3px solid rgba(36, 88, 230, 0.28);
+  outline-offset: 3px;
 }
 
 .solid-btn,
@@ -185,7 +249,7 @@ button {
   min-height: 46px;
   padding: 0 18px;
   border-radius: 999px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .solid-btn {
@@ -195,22 +259,57 @@ button {
 }
 
 .ghost-btn {
-  background: rgba(255, 255, 255, 0.84);
+  background: var(--ghost-bg);
   color: var(--text);
-  border: 1px solid rgba(18, 36, 68, 0.12);
+  border: 1px solid var(--ghost-line);
 }
 
 .text-link {
   padding: 0;
   background: transparent;
   color: var(--primary);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .solid-btn:hover,
 .ghost-btn:hover,
 .text-link:hover {
   transform: translateY(-2px);
+}
+
+.page-link-card,
+.stat-card,
+.panel,
+.course-progress-card,
+.module-card,
+.resource-card,
+.session-card,
+.milestone-list article,
+.curriculum-item,
+.schedule-day,
+.info-grid div,
+.activity-list li {
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease,
+    background 0.24s ease;
+}
+
+.page-link-card:hover,
+.stat-card:hover,
+.panel:hover,
+.course-progress-card:hover,
+.module-card:hover,
+.resource-card:hover,
+.session-card:hover,
+.milestone-list article:hover,
+.curriculum-item:hover,
+.schedule-day:hover,
+.info-grid div:hover,
+.activity-list li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px rgba(15, 32, 62, 0.12);
 }
 
 .dashboard-main {
@@ -318,7 +417,8 @@ button {
 }
 
 .hero-brand-copy strong {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
+  font-weight: 700;
 }
 
 .hero-brand-copy span {
@@ -329,7 +429,8 @@ button {
 
 .hero-copy h1 {
   max-width: 12ch;
-  font-size: clamp(2.2rem, 4vw, 4rem);
+  font-size: clamp(1.95rem, 3vw, 3.1rem);
+  font-weight: 700;
 }
 
 .hero-copy p {
@@ -387,11 +488,15 @@ button {
   width: 58px;
   height: 58px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #f7c452, #ef7d56);
-  color: #13274f;
-  font-size: 1.2rem;
-  font-weight: 900;
-  box-shadow: 0 16px 28px rgba(244, 182, 47, 0.28);
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff, #f6f9ff);
+  box-shadow: 0 16px 28px rgba(244, 182, 47, 0.18);
+}
+
+.avatar img {
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  object-fit: contain;
 }
 
 .profile-top strong,
@@ -429,6 +534,42 @@ button {
   margin-top: 24px;
 }
 
+.dashboard-page-links {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.page-link-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid rgba(18, 36, 68, 0.08);
+  box-shadow: var(--shadow-md);
+}
+
+.page-link-card strong,
+.page-link-card span {
+  display: block;
+}
+
+.page-link-card strong {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.page-link-card span {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.page-link-card.is-active {
+  border-color: rgba(36, 88, 230, 0.18);
+  background: linear-gradient(180deg, rgba(36, 88, 230, 0.08), rgba(255, 255, 255, 0.98));
+}
+
 .stat-card {
   padding: 22px;
   border-radius: var(--radius-lg);
@@ -443,7 +584,8 @@ button {
 .stat-card strong {
   display: block;
   margin: 14px 0 10px;
-  font-size: 2rem;
+  font-size: 1.7rem;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -493,7 +635,8 @@ button {
 }
 
 .panel-head h2 {
-  font-size: 1.45rem;
+  font-size: 1.28rem;
+  font-weight: 700;
 }
 
 .panel-head h2,
@@ -508,7 +651,10 @@ button {
 .module-grid,
 .resource-grid,
 .milestone-list,
-.sidebar-stack {
+.sidebar-stack,
+.info-grid,
+.curriculum-list,
+.schedule-board {
   display: grid;
   gap: 16px;
 }
@@ -518,7 +664,11 @@ button {
 .resource-card,
 .session-card,
 .activity-list li,
-.milestone-list article {
+.milestone-list article,
+.page-link-card,
+.curriculum-item,
+.schedule-day,
+.info-grid div {
   border-radius: var(--radius-md);
   border: 1px solid rgba(18, 36, 68, 0.08);
 }
@@ -537,7 +687,7 @@ button {
   padding: 0 12px;
   border-radius: 999px;
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .course-type.recorded {
@@ -594,9 +744,57 @@ button {
   background: var(--surface-strong);
 }
 
+.info-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.info-grid div {
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(36, 88, 230, 0.04), rgba(255, 255, 255, 0.98));
+}
+
+.info-grid span,
+.curriculum-item span,
+.schedule-day span,
+.schedule-day p {
+  color: var(--muted);
+}
+
+.info-grid span,
+.schedule-day span {
+  display: block;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.info-grid strong,
+.curriculum-item strong,
+.schedule-day strong {
+  display: block;
+  margin-top: 8px;
+}
+
+.curriculum-item,
+.schedule-day {
+  padding: 18px;
+  background: var(--surface-strong);
+}
+
+.curriculum-item span,
+.schedule-day p {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.schedule-board {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .module-step {
   color: var(--primary);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.85rem;
 }
 
@@ -620,7 +818,7 @@ button {
 .launch-kicker {
   color: var(--primary);
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .launch-timer {
@@ -640,7 +838,8 @@ button {
 }
 
 .timer-chip strong {
-  font-size: 1.4rem;
+  font-size: 1.24rem;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -702,6 +901,41 @@ button {
   margin-bottom: 8px;
 }
 
+html[data-theme="dark"] .hero-panel,
+html[data-theme="dark"] .hero-profile-card,
+html[data-theme="dark"] .page-link-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .course-progress-card,
+html[data-theme="dark"] .module-card,
+html[data-theme="dark"] .resource-card,
+html[data-theme="dark"] .session-card,
+html[data-theme="dark"] .milestone-list article,
+html[data-theme="dark"] .curriculum-item,
+html[data-theme="dark"] .schedule-day,
+html[data-theme="dark"] .info-grid div,
+html[data-theme="dark"] .activity-list li,
+html[data-theme="dark"] .launch-card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-theme="dark"] .hero-brand-strip,
+html[data-theme="dark"] .profile-top,
+html[data-theme="dark"] .page-link-card.is-active,
+html[data-theme="dark"] .course-type,
+html[data-theme="dark"] .module-step,
+html[data-theme="dark"] .launch-kicker {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .progress-bar,
+html[data-theme="dark"] .timer-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .dashboard-toast {
   position: fixed;
   right: 20px;
@@ -733,25 +967,59 @@ button {
   .resource-grid,
   .content-grid,
   .bottom-grid,
-  .hero-panel {
+  .hero-panel,
+  .dashboard-page-links,
+  .schedule-board,
+  .info-grid {
     grid-template-columns: 1fr;
   }
 
+  .header-inner {
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 14px 0;
+  }
+
   .dashboard-nav {
-    display: none;
+    display: flex;
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+
+  .dashboard-nav a {
+    flex: 0 0 auto;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .dashboard-header .container {
+    width: var(--container);
   }
 }
 
 @media (max-width: 720px) {
   .header-inner {
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 14px 0;
+  }
+
+  .dashboard-nav {
+    order: 2;
+    width: 100%;
   }
 
   .header-actions {
     width: 100%;
-    justify-content: center;
+    flex-wrap: wrap;
+    justify-content: stretch;
   }
 
   .hero-panel,
